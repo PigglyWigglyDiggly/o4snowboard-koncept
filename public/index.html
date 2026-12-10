@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>GO4SNOWBOARD koncept redesignu</title>
+<meta name="claude:search" content="Koncept nowej strony sklepu GO4SNOWBOARD z systemem QuickSett ORIGIN 3.0 do obracania przedniego wiązania snowboardowego. Nagłówek to żywa scena: góry, padający śnieg i rider skaczący z hopki, niżej symulator obrotu wiązania oraz przewijany przejazd przez snowpark, od zjazdu przez hopki i płaski dojazd po wyciąg krzesełkowy. Dalej filmy ze stoku, test dopasowania wiązań, pytania i kontakt o zmierzchu. Landing page, redesign, snowboard, scrollytelling.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
+<style>
+:root{/* Bluebird: śnieżne tło i czarny sprzęt; jedyny ciemny blok to płyta symulatora. Niebo = cel osiągnięty, guma = odblokowane. Jedna rodzina pisma, szerokość kroju niesie hierarchię. */
+--snow:#F1F4F6;--paper:#FFFFFF;--ink:#0B0D10;--mute:#56606B;--sky:#1560E0;--gum:#F2B21A;--slab:#07080A;--line:rgba(11,13,16,.14);
+--f:"Archivo","Helvetica Neue",Arial,sans-serif;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--snow);color:var(--ink);font:400 17px/1.5 var(--f);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,video,svg,canvas{max-width:100%;display:block}a{color:inherit}button{font:inherit;color:inherit}
+h1,h2,h3,p,ol,ul,figure{margin:0}ol,ul{padding:0;list-style:none}h1,h2,h3{text-wrap:balance}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.x{font-stretch:125%;font-weight:800;letter-spacing:-.02em;line-height:1}
+.h2{font-size:clamp(28px,4.4vw,50px)}.sec{padding-block:72px}.mute{color:var(--mute)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:999px;border:2px solid var(--ink);background:var(--ink);color:#fff;font-weight:700;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background .15s,color .15s}
+.btn:hover{background:var(--sky);border-color:var(--sky)}.btn.line{background:transparent;color:var(--ink)}.btn.line:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px;border-radius:6px}[id]{scroll-margin-top:84px}
+@media(min-width:800px){.wrap{padding:0 40px}.sec{padding-block:104px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.note{background:var(--ink);color:#DCE2E8;font-size:13px;line-height:1.35;padding:9px 20px;text-align:center}
+.note a{color:#fff}
+.top{position:sticky;top:0;z-index:20;background:rgba(241,244,246,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top{transition:background .25s,border-color .25s,color .25s}
+.top.over{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;border-color:transparent;color:#fff}
+.top.over .logo b{color:var(--gum)}
+.top.over .btn{background:#fff;color:var(--ink);border-color:#fff}
+.top.over nav a:hover{color:var(--gum)}
+.top .wrap{display:flex;align-items:center;gap:12px;height:64px}
+.logo{font-stretch:125%;font-weight:900;font-size:15px;letter-spacing:-.01em;text-decoration:none;margin-right:auto}
+.logo b{color:var(--sky);font-weight:900}
+.top nav{display:none;gap:26px;font-size:15px;font-weight:600}
+.top nav a{text-decoration:none}.top nav a:hover{color:var(--sky)}
+.top .btn{min-height:44px;padding:0 16px;font-size:14px}
+@media(min-width:980px){.top nav{display:flex}.top .wrap{gap:24px;height:68px}.logo{font-size:17px}.top .btn{padding:0 18px;font-size:15px}}
+</style>
+<div class="note">To koncept nowej strony. Zakupy i formularze działają w&nbsp;sklepie <a href="https://go4snowboard.pl/">go4snowboard.pl</a>.</div>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#start" aria-label="GO4SNOWBOARD, początek strony">GO<b>4</b>SNOWBOARD</a>
+    <nav aria-label="Sekcje strony">
+      <a href="#symulator">Symulator</a>
+      <a href="#przejazd">Przejazd</a>
+      <a href="#dopasowanie">Dopasowanie</a>
+      <a href="#zestaw">Zestaw</a>
+      <a href="#pytania">Pytania</a>
+    </nav>
+    <a class="btn" href="https://go4snowboard.pl/#product">Skompletuj zestaw</a>
+  </div>
+</header>
+
+<main>
+
+<style>
+.hero{position:relative;margin-top:-65px;height:min(94vh,880px);height:min(94svh,880px);min-height:760px;overflow:hidden;color:#fff;cursor:pointer;
+background:linear-gradient(#0E46A6 0%,#3F80D6 32%,#A9CBEF 48%,#F7FAFC 56%,var(--snow) 100%)}
+.hero canvas{position:absolute;left:0;top:0;width:100%;height:100%}
+.hero .sky{height:76%;opacity:0;transition:opacity .6s}
+.hero-in{position:relative;height:100%;display:flex;flex-direction:column;justify-content:space-between;padding-top:100px;padding-bottom:26px;pointer-events:none}
+.hero-in a,.hero-in button{pointer-events:auto}
+.hero h1{font-size:clamp(32px,9vw,84px);line-height:.96;text-shadow:0 2px 26px rgba(6,28,80,.4)}
+.hero h1 span{display:block}
+.hero-row{display:grid;gap:18px;color:var(--ink)}
+.lead{font-size:17px;max-width:46ch}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.hero .btn{min-height:48px;padding:0 20px;font-size:16px}
+.hero .btn.line{background:rgba(255,255,255,.72)}
+.hero .btn.line:hover{background:var(--ink)}
+.pre{display:flex;gap:10px;align-items:baseline;margin-top:14px;font-size:15px;color:var(--mute)}
+.pre i{flex:none;width:9px;height:9px;border-radius:50%;background:var(--gum);box-shadow:0 0 0 4px rgba(242,178,26,.25);transform:translateY(-1px)}
+@media(min-width:980px){.hero{margin-top:-69px;min-height:700px}.hero-in{padding-top:120px;padding-bottom:36px}.hero-row{grid-template-columns:1fr auto;align-items:end;gap:56px}.lead{font-size:20px}.hero .btn{min-height:52px;padding:0 26px;font-size:17px}}
+</style>
+<section class="hero" id="start" aria-label="QuickSett ORIGIN 3.0">
+  <canvas class="sky" aria-hidden="true"></canvas>
+  <canvas class="fg" aria-hidden="true"></canvas>
+  <div class="wrap hero-in">
+    <h1 class="x"><span>Obróć wiązanie.</span> <span>But zostaje wpięty.</span></h1>
+    <div class="hero-row">
+      <p class="lead">QuickSett ORIGIN 3.0 montujesz pod przednim wiązaniem. Na dojeździe i&nbsp;wyciągu obracasz stopę jednym ruchem, a&nbsp;przed zjazdem wracasz do swojego kąta.</p>
+      <div>
+        <div class="cta">
+          <a class="btn" href="https://go4snowboard.pl/#product">Skompletuj zestaw</a>
+          <a class="btn line" href="#dopasowanie">Czy pasuje?</a>
+          <button type="button" class="btn line" id="trick">Kolejny trik</button>
+        </div>
+        <p class="pre"><i aria-hidden="true"></i>Przedsprzedaż trwa. Zamówienie rezerwuje Twój zestaw.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.lab{background:var(--slab);color:#F1F4F6;border-radius:26px;margin:0 -12px;padding:14px;display:grid;gap:18px;scroll-margin-top:84px}
+.lab-head{display:grid;gap:14px;padding:8px 6px 0}
+.lab-head h2{font-size:clamp(24px,3vw,34px)}
+.lab-head p{color:#A3ACB6;font-size:15px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border:1px solid rgba(255,255,255,.16);border-radius:999px}
+.tabs button{min-height:44px;border:0;border-radius:999px;background:transparent;color:#C9D0D7;font-weight:700;cursor:pointer}
+.tabs button[aria-pressed=true]{background:#F1F4F6;color:var(--ink)}
+.stage{position:relative;aspect-ratio:1;border-radius:20px;overflow:hidden;background:#0C0E11;border:1px solid rgba(255,255,255,.08)}
+#stage{width:100%;height:100%;touch-action:pan-y;user-select:none;-webkit-user-select:none;outline-offset:-4px}
+.lab.un #stage{touch-action:none;cursor:grab}.lab.un #stage:active{cursor:grabbing}
+#fx{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;pointer-events:none}
+.hud{position:absolute;left:14px;top:12px;right:14px;font-size:13px;color:#A3ACB6;pointer-events:none}
+.key{position:absolute;left:14px;bottom:12px;display:flex;gap:16px;font-size:12px;color:#A3ACB6;pointer-events:none}
+.key span{display:flex;align-items:center;gap:6px}.key svg{width:12px;height:12px}
+#stage[data-mode=ride]~.key .k-t{display:none}
+.tk{stroke:#3A4048;stroke-width:2}.tk.in{stroke:#8F98A3}.tk.mj{stroke:#F1F4F6;stroke-width:3.5}
+.dl{fill:#C9D0D7;font-weight:600;font-family:var(--f);text-anchor:middle;dominant-baseline:central}
+#wedge{fill:rgba(242,178,26,.2);stroke:#F2B21A;stroke-width:2;transition:opacity .2s}
+#qs{fill:#0C0D0F;stroke:#8B877D;stroke-width:8;stroke-dasharray:3.2 3.4;transition:stroke .2s}
+#needle{fill:#F1F4F6;transition:fill .2s}
+.lab.un #qs{stroke:#F2B21A}.lab.un #needle{fill:#F2B21A}
+.fxg{opacity:0;transition:opacity .45s}
+#stage[data-mode=push] #pushG,#stage[data-mode=push] #pushFx,#stage[data-mode=lift] #chair,#stage[data-mode=ride] #rearBoot{opacity:1}
+#target{transition:opacity .3s}#stage[data-mode=ride] #target{opacity:0}
+.nbB{fill:rgba(255,255,255,.02);stroke:#3A4048;stroke-width:3;stroke-dasharray:12 9;transition:stroke .2s,fill .2s}
+#chair.hit .nbB{stroke:#F2B21A;fill:rgba(242,178,26,.16)}
+.cl{fill:#7C8691;font-weight:600;font-family:var(--f);font-size:38px;text-anchor:middle}
+.panel{display:grid;gap:18px;align-content:start;padding:0 6px 10px}
+.read{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+#ang{font-weight:800;font-size:clamp(68px,15vw,104px);line-height:.8;letter-spacing:-.03em;font-variant-numeric:tabular-nums;font-variation-settings:"wdth" 86;transition:color .2s}
+.lab.un #ang{color:var(--gum)}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:32px;padding:0 12px;border-radius:999px;border:1.5px solid rgba(255,255,255,.5);font-size:14px;font-weight:700;white-space:nowrap}
+.chip svg{width:14px;height:14px}
+.lab.un .chip{background:var(--gum);border-color:var(--gum);color:var(--ink)}
+.met{border-top:1px solid rgba(255,255,255,.14);padding-top:14px;display:grid;gap:8px}
+.met-row{display:flex;justify-content:space-between;gap:16px;font-size:15px}
+.met-row span{color:#A3ACB6}.met-row b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar{height:6px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--gum);border-radius:3px;transition:background .2s}
+.bar.ok i{background:#5C9BFF}
+#mnote{font-size:15px;min-height:1.5em}
+.hold{position:relative;width:100%;min-height:64px;border-radius:18px;border:1.5px solid rgba(255,255,255,.3);background:#14171B;color:#F1F4F6;font-weight:700;font-size:17px;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;overflow:hidden;transition:background .2s,color .2s,border-color .2s}
+.hold .segs{position:absolute;left:14px;right:14px;bottom:9px;display:grid;grid-template-columns:repeat(12,1fr);gap:4px}
+.hold .segs i{height:5px;background:rgba(255,255,255,.14)}
+.hold .segs i.on{background:var(--gum)}
+.hold span{position:relative;top:-4px}
+.lab.un .hold{background:var(--gum);border-color:var(--gum);color:var(--ink)}
+.lab.un .hold .segs{display:none}.lab.un .hold span{top:0}
+.hold.no{animation:no .3s}
+@keyframes no{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+#hint{font-size:15px;color:#C9D0D7;min-height:3em}
+.scene h3{font-size:21px;line-height:1.2;font-weight:700}
+.scene p{color:#A3ACB6;font-size:15px;margin-top:8px;max-width:52ch}
+.steps{display:grid;gap:2px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:start;padding:10px 0;border-top:1px solid rgba(255,255,255,.14);font-size:15px;color:#A3ACB6}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1.5px solid rgba(255,255,255,.4);font-weight:700;font-size:14px;color:#F1F4F6}
+.steps li b{display:block;color:#F1F4F6}
+.steps li.done::before{content:"";background:#5C9BFF url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2307080A' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/16px no-repeat;border-color:#5C9BFF}
+.pres{display:grid;gap:10px}
+.pres div{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pres button{min-height:60px;border-radius:14px;border:1.5px solid rgba(255,255,255,.26);background:transparent;color:#F1F4F6;cursor:pointer;display:grid;gap:2px;place-content:center;font-stretch:75%;font-style:italic;font-weight:800;font-size:18px;text-transform:uppercase;line-height:1}
+.pres button small{font-stretch:100%;font-style:normal;font-weight:500;font-size:13px;color:#A3ACB6;text-transform:none;font-variant-numeric:tabular-nums}
+.pres button[aria-pressed=true]{background:#F1F4F6;color:var(--ink);border-color:#F1F4F6}
+.pres button[aria-pressed=true] small{color:#3D4650}
+.pres p{font-size:13px;color:#8F98A3}
+.ghost{min-height:48px;border-radius:999px;border:1.5px solid rgba(255,255,255,.3);background:transparent;color:#F1F4F6;font-weight:700;cursor:pointer;padding:0 20px;justify-self:start}
+.ghost:hover{border-color:#fff}
+[hidden]{display:none!important}
+@media(min-width:960px){.lab{margin:0;padding:34px;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:28px 44px;border-radius:32px}
+.lab-head{grid-column:1/-1;grid-template-columns:1fr auto;align-items:end;padding:0}.tabs{min-width:380px}.panel{padding:0;gap:20px}}
+</style>
+<div class="wrap">
+<section class="lab" id="symulator" aria-labelledby="lab-h">
+  <div class="lab-head">
+    <div>
+      <h2 class="x" id="lab-h">Symulator obrotu</h2>
+      <p>Przytrzymaj kontroler, złap but i&nbsp;obróć. Tak samo jak na stoku.</p>
+    </div>
+    <div class="tabs" role="group" aria-label="Scena">
+      <button type="button" data-mode="ride" aria-pressed="true">Jazda</button>
+      <button type="button" data-mode="push" aria-pressed="false">Dojazd</button>
+      <button type="button" data-mode="lift" aria-pressed="false">Wyciąg</button>
+    </div>
+  </div>
+
+  <div class="stage">
+    <svg id="stage" viewBox="0 0 800 800" data-mode="ride" role="slider" tabindex="0" aria-label="Kąt przedniego wiązania" aria-valuemin="-30" aria-valuemax="90" aria-valuenow="15" aria-valuetext="+15°, zablokowane">
+      <defs>
+        <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="#20242A"/></pattern>
+        <linearGradient id="bootG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#50565F"/><stop offset="1" stop-color="#2B2E34"/></linearGradient>
+        <g id="binding">
+          <rect x="-60" y="-112" width="120" height="226" rx="30" fill="#1A1C20" stroke="#3B4048" stroke-width="2"/>
+          <rect x="-40" y="-88" width="80" height="150" rx="18" fill="#24272C"/>
+          <path d="M-28 -60h56M-28 -36h56M-28 -12h56M-28 12h56M-28 36h56" stroke="#33373E" stroke-width="4" stroke-linecap="round"/>
+          <path d="M-52 84C-52 172 52 172 52 84" fill="none" stroke="#0E0F12" stroke-width="18" stroke-linecap="round"/>
+          <path d="M-52 84C-52 172 52 172 52 84" fill="none" stroke="#4A5059" stroke-width="2" stroke-linecap="round"/>
+        </g>
+        <g id="boot">
+          <path d="M-48 -98C-48 -140 -26 -154 0 -154S48 -140 48 -98L45 64C45 112 27 130 0 130S-45 112 -45 64Z" fill="url(#bootG)" stroke="#D9A441" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M-20 -84Q0 -96 20 -84L18 30Q0 38 -18 30Z" fill="#202328"/>
+          <path d="M-15 -66h30M-15 -44h30M-15 -22h30M-15 0h30" stroke="#7C8691" stroke-width="3" stroke-linecap="round"/>
+          <ellipse cx="0" cy="74" rx="30" ry="36" fill="#0A0B0D" stroke="#5A616B" stroke-width="2"/>
+        </g>
+        <g id="straps">
+          <path d="M-62 -92Q0 -122 62 -92" fill="none" stroke="#101216" stroke-width="24" stroke-linecap="round"/>
+          <path d="M-62 -92Q0 -122 62 -92" fill="none" stroke="#2C3036" stroke-width="10" stroke-linecap="round"/>
+          <path d="M-66 22Q0 -12 66 22" fill="none" stroke="#101216" stroke-width="36" stroke-linecap="round"/>
+          <path d="M-66 22Q0 -12 66 22" fill="none" stroke="#2C3036" stroke-width="18" stroke-linecap="round"/>
+          <rect x="56" y="6" width="18" height="30" rx="4" fill="#C9C3B6"/>
+        </g>
+      </defs>
+      <rect width="800" height="800" fill="url(#dots)"/>
+      <g id="cam" transform="translate(400 400) scale(1)">
+        <g id="chair" class="fxg">
+          <rect x="-660" y="225" width="1320" height="170" rx="30" fill="#111317" stroke="#2A2E35" stroke-width="2"/>
+          <rect x="-490" y="245" width="300" height="130" rx="18" fill="#191C21"/>
+          <rect x="-150" y="245" width="300" height="130" rx="18" fill="#191C21"/>
+          <rect x="190" y="245" width="300" height="130" rx="18" fill="#191C21"/>
+          <rect class="nbB" x="-440" y="-720" width="200" height="880" rx="90"/>
+          <rect class="nbB" x="240" y="-720" width="200" height="880" rx="90"/>
+          <use href="#boot" transform="translate(-340 0)" opacity=".45"/>
+          <use href="#boot" transform="translate(340 0)" opacity=".45"/>
+          <text class="cl" x="-340" y="324">sąsiad</text>
+          <text class="cl" x="0" y="324" fill="#F1F4F6">Ty</text>
+          <text class="cl" x="340" y="324">sąsiad</text>
+        </g>
+        <g id="world" transform="rotate(0) translate(130 0)">
+          <g id="pushFx" class="fxg"></g>
+          <path d="M360 -112C450 -112 520 -66 520 0S450 112 360 112Q-230 94 -820 112C-910 112 -980 66 -980 0S-910 -112 -820 -112Q-230 -94 360 -112Z" fill="#E9EDF0" stroke="#AEB6BF" stroke-width="3"/>
+          <path d="M-296 -44l34 44 -34 44M-246 -44l34 44 -34 44M-196 -44l34 44 -34 44M250 -44l34 44 -34 44M300 -44l34 44 -34 44M350 -44l34 44 -34 44" fill="none" stroke="#CBD2D9" stroke-width="12"/>
+          <g fill="#AEB6BF"><circle cx="-60" cy="-20" r="4"/><circle cx="-20" cy="-20" r="4"/><circle cx="20" cy="-20" r="4"/><circle cx="60" cy="-20" r="4"/><circle cx="-60" cy="20" r="4"/><circle cx="-20" cy="20" r="4"/><circle cx="20" cy="20" r="4"/><circle cx="60" cy="20" r="4"/></g>
+          <g id="dial">
+            <path id="wedge" d="" style="opacity:0"/>
+            <g id="ticks"></g>
+            <g id="home" transform="rotate(15)"><circle cx="0" cy="-206" r="8" fill="none" stroke="#F1F4F6" stroke-width="3.5"/></g>
+            <g id="target" transform="rotate(90)"><path d="M0 -198l-11 -19h22z" fill="#F2B21A"/></g>
+          </g>
+          <g id="rear" transform="translate(-460 0) rotate(-15)">
+            <use href="#binding"/><g id="rearBoot" class="fxg"><use href="#boot"/></g><use href="#straps"/>
+          </g>
+          <g id="pushG" class="fxg"><g id="pusher" transform="translate(-210 226) rotate(90)"><use href="#boot"/></g></g>
+          <g id="front" transform="rotate(15)">
+            <circle id="qs" r="74"/>
+            <use href="#binding"/><use href="#boot"/><use href="#straps"/>
+            <path id="needle" d="M0 -186l-10 18h20z"/>
+          </g>
+        </g>
+      </g>
+    </svg>
+    <canvas id="fx" width="64" height="64" aria-hidden="true"></canvas>
+    <div class="hud" id="hud">Widok z góry. Nos deski po prawej.</div>
+    <div class="key" aria-hidden="true">
+      <span><svg viewBox="0 0 12 12"><circle cx="6" cy="6" r="4" fill="none" stroke="#F1F4F6" stroke-width="2"/></svg>Twój kąt jazdy</span>
+      <span class="k-t"><svg viewBox="0 0 12 12"><path d="M6 11L1 2h10z" fill="#F2B21A"/></svg>Stopa na wprost</span>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="read">
+      <div id="ang" aria-hidden="true">+15°</div>
+      <div class="chip" id="chip"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path id="shackle" d="M5.5 7V5a2.5 2.5 0 015 0v2"/></svg><span id="chipT">Zablokowane</span></div>
+    </div>
+    <div class="met">
+      <div class="met-row"><span id="mlab">Przód / tył</span><b id="mval">+15° / −15°</b></div>
+      <div class="bar" id="bar" hidden><i></i></div>
+      <p id="mnote">Regulacja co 3°.</p>
+    </div>
+    <button type="button" class="hold" id="hold"><span id="holdT">Przytrzymaj, żeby odblokować</span><div class="segs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></button>
+    <p id="hint" aria-live="polite">Zablokowane na +15°. Przytrzymaj kontroler, żeby zwolnić obrót.</p>
+    <div class="scene">
+      <h3 id="sT">Twój kąt, ustawiany co 3°</h3>
+      <p id="sP">Wybierz styl albo odblokuj wiązanie i&nbsp;ustaw własny kąt. Przód zmieniasz na postoju, tył zostaje jak był.</p>
+    </div>
+    <div class="pres" id="pres">
+      <div role="group" aria-label="Przykładowe ustawienia">
+        <button type="button" data-style="freestyle" aria-pressed="true">Freestyle<small>+15° / −15°</small></button>
+        <button type="button" data-style="freeride" aria-pressed="false">Freeride<small>+21° / −6°</small></button>
+        <button type="button" data-style="carving" aria-pressed="false">Carving<small>+27° / +12°</small></button>
+      </div>
+      <p>Przykładowe kąty. Swoje ustawienie dobierz pod siebie.</p>
+    </div>
+    <ol class="steps" id="steps" hidden>
+      <li><div><b>Odblokuj</b>Przytrzymaj kontroler, żeby zwolnić obrót.</div></li>
+      <li><div><b>Obróć</b>Ustaw stopę na wprost. But zostaje w&nbsp;wiązaniu.</div></li>
+      <li><div><b>Wróć do jazdy</b>Wróć do swojego kąta i&nbsp;zablokuj.</div></li>
+    </ol>
+    <button type="button" class="ghost" id="demo" hidden>Pokaż cały ruch</button>
+  </div>
+</section>
+</div>
+
+<style>
+.run{margin-top:72px}
+.run-track{height:calc(min(100vh,880px) + 2600px);height:calc(min(100svh,880px) + 2600px)}
+.flat .run-track{height:auto}
+.run-stick{position:sticky;top:0;height:min(100vh,880px);height:min(100svh,880px);min-height:560px;overflow:hidden;
+background:linear-gradient(#1B58B8 0%,#8DB9EA 44%,#EAF1F8 60%,var(--snow) 100%)}
+.run-stick canvas{position:absolute;left:0;top:0;width:100%;height:100%}
+.run-stick .sky{opacity:0;transition:opacity .6s}
+.run-ui{position:relative;height:100%;display:flex;flex-direction:column;justify-content:space-between;padding-top:88px;padding-bottom:22px;pointer-events:none}
+.run-ui button{pointer-events:auto}
+.run-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:14px;color:#fff}
+.run-top h2{font-size:clamp(26px,4.4vw,50px);text-shadow:0 2px 22px rgba(6,28,80,.45)}
+.run-top p{font-size:15px;margin-top:8px;text-shadow:0 1px 12px rgba(6,28,80,.6)}
+.hudc{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:4px 16px 4px 6px;border-radius:999px;background:rgba(7,8,10,.84);color:#F1F4F6;font-size:14px;font-weight:700;transition:background .2s,color .2s}
+.hudc svg{width:34px;height:34px;flex:none}
+.hudc.un{background:var(--gum);color:var(--ink)}
+.run-bot{display:grid;gap:12px}
+#runDesc{font-size:17px;font-weight:600;line-height:1.35;max-width:44ch;min-height:4.05em;display:flex;align-items:flex-end}
+.run-ctl{display:grid;grid-template-columns:44px 1fr;gap:6px}
+.run-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.run-ctl button{width:100%;min-height:44px;border-radius:999px;border:1.5px solid var(--ink);background:rgba(255,255,255,.78);font-weight:700;font-size:14px;cursor:pointer;display:grid;place-items:center;padding:0}
+.run-steps li.on button{background:var(--ink);color:#fff}
+#runPlay svg{width:16px;height:16px}
+#runPlay .pa{display:none}#runPlay.on .pl{display:none}#runPlay.on .pa{display:block}
+@media(min-width:900px){.run{margin-top:104px}.run-ui{padding-top:104px;padding-bottom:36px}.run-bot{grid-template-columns:1fr minmax(0,500px);align-items:end;gap:48px}#runDesc{font-size:22px;min-height:0}.run-ctl button{font-size:15px;min-height:48px}.run-ctl{grid-template-columns:48px 1fr}}
+</style>
+<section class="run" id="przejazd" aria-labelledby="run-h">
+  <div class="run-track">
+    <div class="run-stick">
+      <canvas class="sky" aria-hidden="true"></canvas>
+      <canvas class="fg" aria-hidden="true"></canvas>
+      <div class="wrap run-ui">
+        <div class="run-top">
+          <div>
+            <h2 class="x" id="run-h">Jeden przejazd</h2>
+            <p>Przewijaj. Rider jedzie razem z&nbsp;Tobą.</p>
+          </div>
+          <div class="hudc" id="runHud"><svg viewBox="-20 -20 40 40" aria-hidden="true"><circle r="16" fill="none" stroke="currentColor" stroke-width="2" opacity=".45"/><path d="M0 -19v5" stroke="currentColor" stroke-width="2" opacity=".6"/><g id="runFoot" transform="rotate(15)"><rect x="-5.5" y="-12" width="11" height="24" rx="5.5" fill="currentColor"/></g></svg><span id="runHudT" aria-live="polite">Zablokowane na +15°</span></div>
+        </div>
+        <div class="run-bot">
+          <p id="runDesc">Jedziesz na swoim kącie. Mechanizm jest zablokowany.</p>
+          <div class="run-ctl">
+            <button type="button" id="runPlay" aria-label="Puść cały przejazd"><svg class="pl" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg><svg class="pa" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3h3v10H4zM9 3h3v10H9z" fill="currentColor"/></svg></button>
+            <ol class="run-steps">
+              <li class="on"><button type="button">Zjazd</button></li>
+              <li><button type="button">Hopki</button></li>
+              <li><button type="button">Dojazd</button></li>
+              <li><button type="button">Wyciąg</button></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.reel-head{display:grid;gap:14px;margin-bottom:32px}
+.reel-head p{max-width:52ch;color:var(--mute)}
+.reel{display:grid;gap:12px}
+.reel-row{display:flex;gap:12px}
+.reel figure{flex:var(--a) 1 0;min-width:0;display:grid;gap:10px;align-content:start}
+.reel .m{aspect-ratio:var(--a);border-radius:16px;overflow:hidden;background:var(--ink)}
+.reel video,.reel img{width:100%;height:100%;object-fit:cover}
+.reel figcaption{font-size:14px;line-height:1.35}
+.reel figcaption b{display:block}
+@media(min-width:900px){.reel{display:flex;gap:16px}.reel-row{display:contents}.reel-head{grid-template-columns:1fr 1fr;align-items:end;gap:40px}.reel figcaption{font-size:15px}}
+</style>
+<section class="wrap sec" id="na-sniegu">
+  <div class="reel-head">
+    <h2 class="x h2">Tak to wygląda na śniegu</h2>
+    <p>Deska i&nbsp;wiązania zostają Twoje. Dochodzi jedna rzecz: przednia stopa obraca się wtedy, kiedy tego potrzebujesz.</p>
+  </div>
+  <div class="reel">
+    <div class="reel-row">
+      <figure style="--a:.75"><div class="m"><video muted loop playsinline preload="none" poster="assets/push.webp" src="assets/push.mp4" aria-label="Snowboardzista odpycha się tylną nogą na płaskim odcinku"></video></div><figcaption><b>Dojazd</b>Odpychasz się jak na deskorolce.</figcaption></figure>
+      <figure style="--a:1"><div class="m"><video muted loop playsinline preload="none" poster="assets/rotation.webp" src="assets/rotation.mp4" aria-label="But w wiązaniu obraca się o 90 stopni na desce"></video></div><figcaption><b>Obrót</b>Do 90° z&nbsp;butem w&nbsp;wiązaniu.</figcaption></figure>
+    </div>
+    <div class="reel-row">
+      <figure style="--a:1"><div class="m"><img src="assets/chairlift.png" alt="Trzy osoby na wyciągu krzesełkowym, deski wiszą prosto pod stopami" width="750" height="750"></div><figcaption><b>Wyciąg</b>Deska wisi prosto pod stopą.</figcaption></figure>
+      <figure style="--a:.5625"><div class="m"><video muted loop playsinline preload="none" poster="assets/angles.webp" src="assets/angles.mp4" aria-label="Wiązanie na desce zmienia kąt dla carvingu, freestyle'u i freeride'u"></video></div><figcaption><b>Kąt</b>Co 3°, pod Twój styl.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<style>
+.ana,.kit{position:relative;background:var(--paper)}
+.drift{position:absolute;left:0;width:100%;height:clamp(26px,5vw,64px);pointer-events:none}
+.drift.t{bottom:100%;margin-bottom:-1px;fill:var(--paper)}
+.drift.b{bottom:-1px;fill:var(--snow)}
+.ana .wrap{display:grid;gap:36px}
+.shot{position:relative;max-width:560px;width:100%;justify-self:center}
+.shot img{width:100%;height:auto}
+.pin{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:0;background:transparent;cursor:pointer;display:grid;place-items:center}
+.pin i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--paper);border:2px solid var(--ink);font-style:normal;font-weight:800;font-size:14px;transition:background .15s,color .15s,transform .15s}
+.pin.on i{background:var(--sky);border-color:var(--sky);color:#fff;transform:scale(1.18)}
+.parts{display:grid;align-content:start;margin-top:24px}
+.part{display:grid;grid-template-columns:30px 1fr;gap:14px;width:100%;text-align:left;background:transparent;border:0;border-top:1px solid var(--line);padding:16px 0;cursor:pointer}
+.part i{font-style:normal;font-weight:800;font-size:14px;width:30px;height:30px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;transition:background .15s,color .15s}
+.part b{display:block;font-size:19px}.part span{color:var(--mute);font-size:15px}
+.part.on i{background:var(--sky);border-color:var(--sky);color:#fff}
+@media(min-width:900px){.ana .wrap{grid-template-columns:1fr 1fr;align-items:center;gap:64px}}
+</style>
+<section class="ana sec" id="budowa">
+  <svg class="drift t" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 64V38C180 8 330 52 560 34S900 2 1120 26 1340 44 1440 18V64Z"/></svg><svg class="drift b" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 64V30C200 54 380 12 620 30S1000 58 1180 34 1360 14 1440 36V64Z"/></svg>
+  <div class="wrap">
+    <div class="shot">
+      <img src="assets/origin3-display.webp" alt="QuickSett ORIGIN 3.0: metalowy kontroler połączony linką z czarnym dyskiem" width="1254" height="1254">
+      <button type="button" class="pin on" style="left:47%;top:15%" aria-label="Kontroler"><i>1</i></button>
+      <button type="button" class="pin" style="left:24%;top:71%" aria-label="Linka"><i>2</i></button>
+      <button type="button" class="pin" style="left:62%;top:89%" aria-label="Dysk obrotowy"><i>3</i></button>
+    </div>
+    <div>
+      <h2 class="x h2">Co ląduje pod wiązaniem</h2>
+      <div class="parts">
+        <button type="button" class="part on"><i>1</i><div><b>Kontroler</b><span>Naciskasz go, żeby zwolnić obrót przedniego wiązania.</span></div></button>
+        <button type="button" class="part"><i>2</i><div><b>Linka</b><span>Łączy kontroler z&nbsp;dyskiem pod wiązaniem.</span></div></button>
+        <button type="button" class="part"><i>3</i><div><b>Dysk obrotowy</b><span>Montujesz go pod przednim wiązaniem. Obraca się po odblokowaniu i&nbsp;blokuje na Twoim kącie.</span></div></button>
+        <button type="button" class="part"><i>4</i><div><b>Pierścień adaptacyjny</b><span>Dobierasz go do modelu wiązania. Jest w&nbsp;cenie zestawu, na zdjęciu go nie widać.</span></div></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.fit{display:grid;gap:40px}
+.fit h2{margin-bottom:14px}
+.q{display:grid;gap:12px;padding:18px 0;border-top:1px solid var(--line)}
+.q p{font-weight:600}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:340px}
+.seg label{position:relative;display:grid;place-items:center;min-height:44px;border-radius:999px;border:1.5px solid var(--ink);font-weight:700;font-size:15px;cursor:pointer}
+.seg input{position:absolute;inset:0;opacity:0;cursor:pointer;margin:0}
+.seg label:has(input:checked){background:var(--ink);color:#fff}
+.seg label:has(input:focus-visible){outline:3px solid var(--sky);outline-offset:3px}
+.res{margin-top:8px;border-radius:20px;padding:22px;background:var(--paper);border:1.5px solid var(--ink);display:grid;gap:14px;justify-items:start}
+.res.ok{background:var(--sky);border-color:var(--sky);color:#fff}
+.res.ok .btn{background:#fff;color:var(--ink);border-color:#fff}
+.res b{font-size:20px;line-height:1.25}
+.side{display:grid;gap:28px;align-content:start}
+.side h3{font-size:17px;font-weight:700;margin-bottom:10px}
+.rings{display:flex;flex-wrap:wrap;gap:8px}
+.rings li{padding:8px 16px;border-radius:999px;background:var(--ink);color:#fff;font-weight:700;font-variant-numeric:tabular-nums}
+.brands{color:var(--mute);font-size:16px;line-height:1.7}
+.no li{padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+@media(min-width:900px){.fit{grid-template-columns:1.1fr .9fr;gap:72px}}
+</style>
+<section class="wrap sec fit" id="dopasowanie">
+  <form id="fit" novalidate>
+    <h2 class="x h2">Czy pasuje do Twoich wiązań?</h2>
+    <p class="mute">Cztery pytania o&nbsp;spód wiązania. Jeśli czegoś nie rozpoznajesz, wybierz „nie wiem”.</p>
+    <div style="margin-top:24px">
+      <div class="q"><p id="q1l">Wiązanie jest z&nbsp;rocznika 2010 lub nowszego.</p>
+        <div class="seg" role="radiogroup" aria-labelledby="q1l"><label><input type="radio" name="q1" id="q1y" value="y">Tak</label><label><input type="radio" name="q1" id="q1n" value="n">Nie</label><label><input type="radio" name="q1" id="q1u" value="u">Nie wiem</label></div></div>
+      <div class="q"><p id="q2l">Ma standardowy dysk montażowy, a&nbsp;nie mini dysk ani dysk 7&nbsp;mm.</p>
+        <div class="seg" role="radiogroup" aria-labelledby="q2l"><label><input type="radio" name="q2" id="q2y" value="y">Tak</label><label><input type="radio" name="q2" id="q2n" value="n">Nie</label><label><input type="radio" name="q2" id="q2u" value="u">Nie wiem</label></div></div>
+      <div class="q"><p id="q3l">Podstawa jest z&nbsp;tworzywa, a&nbsp;nie z&nbsp;aluminium.</p>
+        <div class="seg" role="radiogroup" aria-labelledby="q3l"><label><input type="radio" name="q3" id="q3y" value="y">Tak</label><label><input type="radio" name="q3" id="q3n" value="n">Nie</label><label><input type="radio" name="q3" id="q3u" value="u">Nie wiem</label></div></div>
+      <div class="q"><p id="q4l">To zwykłe wiązanie: bez EST, Skate Tech i&nbsp;splitboardu.</p>
+        <div class="seg" role="radiogroup" aria-labelledby="q4l"><label><input type="radio" name="q4" id="q4y" value="y">Tak</label><label><input type="radio" name="q4" id="q4n" value="n">Nie</label><label><input type="radio" name="q4" id="q4u" value="u">Nie wiem</label></div></div>
+    </div>
+    <div class="res" id="res" aria-live="polite">
+      <b id="resT">Odpowiedz na cztery pytania, a&nbsp;powiemy, co dalej.</b>
+      <a class="btn" id="resA" href="https://go4snowboard.pl/?fit=guided#product">Dobierz pierścień w&nbsp;sklepie</a>
+    </div>
+  </form>
+  <div class="side">
+    <div>
+      <h3>Sześć pierścieni adaptacyjnych</h3>
+      <ul class="rings"><li>01-02</li><li>03-04</li><li>B2</li><li>F1</li><li>S1</li><li>Step On</li></ul>
+    </div>
+    <div>
+      <h3>Marki, do których dobieramy pierścień</h3>
+      <p class="brands">Airtracks, Arbor, Bent Metal, Burton, Clew, Drake, Flow, GNU, Nidecker, Nitro, Pathron, Raven, Rossignol, Roxy, Salomon, SP, Switchback, Union, Wedze (Decathlon), Yonex.</p>
+    </div>
+    <ul class="no">
+      <li>Sama marka nie wystarczy. Ta sama nazwa modelu może oznaczać inny dysk w&nbsp;innym roczniku.</li>
+      <li>Nie masz pewności? Wyślij zdjęcie, sprawdzimy je przed zakupem.</li>
+    </ul>
+  </div>
+</section>
+
+<style>
+
+.kit .wrap{display:grid;gap:44px}
+.box li{display:flex;gap:14px;align-items:baseline;padding:14px 0;border-top:1px solid var(--line);font-size:18px;font-weight:600}
+.box li small{font-weight:400;font-size:15px;color:var(--mute)}
+.box{margin:24px 0}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:28px}
+.facts div{background:var(--paper);padding:16px;font-size:14px;color:var(--mute)}
+.facts b{display:block;color:var(--ink);font-size:17px}
+.extras{display:grid;gap:16px;grid-template-columns:1fr 1fr;align-content:start}
+.extra{display:grid;gap:10px;text-decoration:none;align-content:start}
+.extra .m{background:var(--snow);border-radius:16px;aspect-ratio:1;display:grid;place-items:center;overflow:hidden}
+.extra img{width:86%;height:auto}
+.extra.wide{grid-column:1/-1}.extra.wide .m{aspect-ratio:16/9}.extra.wide img{width:100%;height:100%;object-fit:cover}
+.extra b{font-size:17px}.extra span{font-size:14px;color:var(--mute);display:block}
+.extra:hover b{color:var(--sky)}
+@media(min-width:900px){.kit .wrap{grid-template-columns:1fr 1fr;gap:72px}}
+</style>
+<section class="kit sec" id="zestaw">
+  <svg class="drift t" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 64V38C180 8 330 52 560 34S900 2 1120 26 1340 44 1440 18V64Z"/></svg><svg class="drift b" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 64V30C200 54 380 12 620 30S1000 58 1180 34 1360 14 1440 36V64Z"/></svg>
+  <div class="wrap">
+    <div>
+      <h2 class="x h2">Jeden zestaw na przednie wiązanie</h2>
+      <ul class="box">
+        <li>System QuickSett ORIGIN 3.0</li>
+        <li>Wybrany pierścień adaptacyjny <small>w&nbsp;cenie zestawu</small></li>
+        <li>Elementy montażowe</li>
+        <li>Dedykowany adapter <small>tylko w&nbsp;wariancie Step On</small></li>
+      </ul>
+      <a class="btn" href="https://go4snowboard.pl/#product">Skompletuj zestaw</a>
+      <p class="mute" style="font-size:15px;margin-top:12px">Aktualną cenę zobaczysz w&nbsp;sklepie po wybraniu pierścienia.</p>
+      <div class="facts">
+        <div><b>Gratis od 699 zł</b>Punkt InPost, poniżej 20 zł</div>
+        <div><b>30 zł</b>Kurier InPost</div>
+        <div><b>14 dni</b>na zwrot</div>
+        <div><b>Stripe</b>Płatność online, ceny brutto</div>
+      </div>
+    </div>
+    <div class="extras">
+      <a class="extra" href="https://go4snowboard.pl/produkt.html?slug=adapter-rings"><div class="m"><img src="assets/01-02.webp" alt="Pierścień adaptacyjny pod dyskiem QuickSett" width="990" height="990"></div><div><b>Sam pierścień</b><span>Zmieniasz wiązania? Dobierz pierścień do nowego modelu.</span></div></a>
+      <a class="extra" href="https://go4snowboard.pl/produkt.html?slug=tool-kit"><div class="m"><img src="assets/tool-kit.webp" alt="Grzechotka T z końcówkami" width="1000" height="1000"></div><div><b>Zestaw narzędzi</b><span>Grzechotka T, końcówki PH3 i&nbsp;T20, adapter sześciokątny, nasadka 7&nbsp;mm.</span></div></a>
+      <a class="extra wide" href="https://www.youtube.com/watch?v=xZcLLTsdysg"><div class="m"><img src="assets/installation.png" alt="Opakowanie QuickSett ORIGIN 3.0, kadr z instrukcji montażu" width="1100" height="619"></div><div><b>Montaż krok po kroku</b><span>Montujesz samodzielnie, według instrukcji wideo.</span></div></a>
+    </div>
+  </div>
+</section>
+
+<style>
+.say{display:grid;gap:28px}
+.say ul{display:grid;gap:0}
+.say li{padding:22px 0;border-top:1px solid var(--line);font-size:clamp(21px,2.6vw,30px);font-weight:600;line-height:1.2;text-wrap:balance}
+.say li small{display:block;font-size:14px;font-weight:400;color:var(--mute);margin-top:8px}
+@media(min-width:900px){.say{grid-template-columns:.8fr 1.2fr;gap:72px}}
+</style>
+<section class="wrap sec say" id="opinie">
+  <div>
+    <h2 class="x h2">Co chwalą użytkownicy</h2>
+    <p class="mute" style="margin:14px 0 20px">Streszczenie trzech pięciogwiazdkowych opinii z&nbsp;Trustpilot. Pełne treści przeczytasz u&nbsp;źródła.</p>
+    <a class="btn line" href="https://www.trustpilot.com/review/black-line.co">Czytaj opinie w&nbsp;Trustpilot</a>
+  </div>
+  <ul>
+    <li>Kolano mniej pracuje na wyciągu.<small>Bob, marzec 2026</small></li>
+    <li>Po kontuzji kolana wyciąg znów jest wygodny.<small>Scotty A., styczeń 2026</small></li>
+    <li>Wyraźnie większa wygoda na desce.<small>R H Scrimshaw &amp; Sons, marzec 2026</small></li>
+  </ul>
+</section>
+
+<style>
+.faq{display:grid;gap:28px;padding-top:0}
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:20px 0;font-weight:700;font-size:18px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:14px;height:14px;background:linear-gradient(var(--ink),var(--ink)) center/100% 2.5px no-repeat,linear-gradient(var(--ink),var(--ink)) center/2.5px 100% no-repeat;transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 0 22px;max-width:62ch;color:var(--mute)}
+@media(min-width:900px){.faq{grid-template-columns:.8fr 1.2fr;gap:72px}}
+</style>
+<section class="wrap sec faq" id="pytania">
+  <h2 class="x h2">Pytania przed zakupem</h2>
+  <div>
+    <details open><summary>Co to jest QuickSett?</summary><p>System obrotowy pod wiązanie snowboardowe. Pozwala zmienić ustawienie wiązania bez wypinania buta.</p></details>
+    <details><summary>Co zmienia się w&nbsp;jeździe?</summary><p>System montujesz pod przednim wiązaniem. Po odblokowaniu obracasz stopę do wygodniejszej pozycji na płaskim odcinku albo wyciągu. Przed zjazdem wracasz do ustawionego kąta i&nbsp;blokujesz mechanizm.</p></details>
+    <details><summary>Czy potrzebuję dwóch zestawów?</summary><p>Jeden wystarczy. QuickSett jest przeznaczony do przedniego wiązania. Zestaw 3.0 zawiera system ORIGIN 3.0 i&nbsp;wybrany pierścień adaptacyjny, a&nbsp;wariant Step On także odpowiedni adapter.</p></details>
+    <details><summary>Nie znam modelu ani rocznika wiązania. Co teraz?</summary><p>Nie wybieraj pierścienia po samej marce. Prześlij zdjęcie całego wiązania, dysku montażowego i&nbsp;oznaczenia modelu. Sprawdzimy konfigurację przed zakupem.</p></details>
+    <details><summary>Czy do montażu potrzebne są narzędzia?</summary><p>Tak. System i&nbsp;wiązanie dokręcasz śrubami zgodnie z&nbsp;instrukcją montażu. Później pozycję zmieniasz już samym mechanizmem QuickSett.</p></details>
+    <details><summary>Czy mechanizm może się odblokować podczas jazdy?</summary><p>Przed każdym zjazdem wróć do ustawionego kąta i&nbsp;sprawdź, czy mechanizm jest w&nbsp;pełni zablokowany. Montaż i&nbsp;kontrolę wykonuj zgodnie z&nbsp;instrukcją.</p></details>
+    <details><summary>Czy mogę zwrócić zakup?</summary><p>Przy zakupie przez internet masz 14 dni na odstąpienie od umowy. Warunki opisuje strona <a href="https://go4snowboard.pl/zwroty.html">Zwroty</a>.</p></details>
+    <details><summary>Jak wygląda dostawa?</summary><p>Dostarczamy w&nbsp;Polsce. Paczkomat i&nbsp;PaczkoPunkt kosztują 20 zł, a&nbsp;od 699 zł są gratis. Kurier kosztuje 30 zł. Zamówienia z&nbsp;deską wysyłamy wyłącznie kurierem.</p></details>
+  </div>
+</section>
+
+<style>
+.dusk{position:relative;overflow:hidden;color:#F1F4F6;background:#07080A linear-gradient(#141A45 0,#8A4D5E 200px,#07080A 440px) no-repeat}
+.dusk .sky{position:absolute;left:0;top:0;width:100%;height:clamp(380px,62vw,700px);opacity:0;transition:opacity .6s}
+.dusk::before{content:"";position:absolute;left:0;right:0;top:0;height:clamp(380px,62vw,700px);background:linear-gradient(rgba(7,8,10,0) 30%,rgba(7,8,10,.6) 68%,#07080A 100%);z-index:1}
+.dusk .fg{position:absolute;left:0;top:0;width:100%;z-index:2;pointer-events:none}
+.dusk-in{position:relative;z-index:3;display:grid;gap:32px;padding-top:clamp(210px,36vw,430px);padding-bottom:64px}
+.dusk h2{font-size:clamp(30px,5vw,60px);text-shadow:0 2px 24px rgba(0,0,0,.5)}
+.dusk p{max-width:44ch;margin-top:16px;color:#D5DBE2}
+.dusk .btn{background:var(--gum);border-color:var(--gum);color:var(--ink);margin-top:24px}
+.dusk .btn:hover{background:#fff;border-color:#fff;color:var(--ink)}
+.send li{padding:14px 0;border-top:1px solid rgba(255,255,255,.22)}
+.send li b{display:block}
+.send li span{font-size:15px;color:#A3ACB6}
+.reach{margin-top:20px;font-weight:700;font-size:18px;display:grid;gap:4px}
+@media(min-width:900px){.dusk-in{grid-template-columns:1.2fr .8fr;gap:64px;align-items:end;padding-bottom:88px}}
+footer{background:#07080A;border-top:1px solid rgba(255,255,255,.14);padding:40px 0 56px;font-size:14px;color:#8F98A3}
+footer .wrap{display:grid;gap:22px}
+footer .logo{color:#F1F4F6}footer .logo b{color:#5C9BFF}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}
+footer nav a{color:#F1F4F6;font-weight:600;text-decoration:none}footer nav a:hover{color:var(--gum)}
+</style>
+<section class="dusk" id="kontakt">
+  <canvas class="sky" aria-hidden="true"></canvas>
+  <canvas class="fg" aria-hidden="true"></canvas>
+  <div class="wrap dusk-in">
+    <div>
+      <h2 class="x">Nie wiesz, który pierścień? Dobierzemy go razem.</h2>
+      <p>Wyślij zdjęcie swojego wiązania. Po drugiej stronie jest człowiek, który sprawdzi je przed zakupem.</p>
+      <a class="btn" href="mailto:contact@go4snowboard.pl?subject=Dob%C3%B3r%20pier%C5%9Bcienia%20QuickSett">Napisz i&nbsp;dołącz zdjęcie</a>
+      <div class="reach"><span>contact@go4snowboard.pl</span><span>+48 504 360 197</span></div>
+    </div>
+    <ul class="send">
+      <li><b>Całe wiązanie</b><span>Widok z&nbsp;góry, marka i&nbsp;oznaczenie modelu.</span></li>
+      <li><b>Dysk montażowy</b><span>Zbliżenie dysku, otworów i&nbsp;podstawy wiązania.</span></li>
+      <li><b>Rocznik, jeśli go znasz</b><span>Ta sama nazwa modelu może oznaczać inny dysk.</span></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#start">GO<b>4</b>SNOWBOARD</a>
+    <p>Na rynku od 2025 roku. Pierwszy dystrybutor QuickSett w&nbsp;Polsce.</p>
+    <nav aria-label="Poradniki">
+      <a href="https://go4snowboard.pl/dobor-pierscienia-quicksett.html">Dobór pierścienia</a>
+      <a href="https://go4snowboard.pl/montaz-quicksett.html">Montaż QuickSett</a>
+      <a href="https://go4snowboard.pl/quicksett-3-a-2.html">3.0 a 2.0</a>
+      <a href="https://go4snowboard.pl/ustawienie-wiazan-snowboardowych.html">Ustawienie wiązań</a>
+      <a href="https://go4snowboard.pl/sklep.html">Sklep</a>
+    </nav>
+    <nav aria-label="Informacje">
+      <a href="https://go4snowboard.pl/dostawa.html">Dostawa</a>
+      <a href="https://go4snowboard.pl/zwroty.html">Zwroty</a>
+      <a href="https://go4snowboard.pl/gwarancja.html">Gwarancja</a>
+      <a href="https://go4snowboard.pl/regulamin.html">Regulamin</a>
+      <a href="https://go4snowboard.pl/polityka-prywatnosci.html">Prywatność</a>
+      <a href="https://go4snowboard.pl/cookies.html">Cookies</a>
+      <a href="https://go4snowboard.pl/en/">English</a>
+      <a href="https://go4snowboard.cz/">Česky</a>
+    </nav>
+    <p>Stacja Paliw Strachocin Aleksandra Lisiewicz, NIP 8851604469, ul. Polna 13a, 57-550 Stronie Śląskie, Polska</p>
+    <p>Koncept redesignu, przygotowany jako propozycja wizualna. Zdjęcia i&nbsp;filmy pochodzą ze strony go4snowboard.pl, a&nbsp;góry, park i&nbsp;rider są generowane w&nbsp;przeglądarce. Symulator i&nbsp;przejazd pokazują zasadę działania, a&nbsp;przykładowe kąty nie są zaleceniem producenta.</p>
+  </div>
+</footer>
+
+<script>
+(()=>{'use strict';
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const NS='http://www.w3.org/2000/svg';
+
+/* ---------- płynne kotwice ---------- */
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const t=document.getElementById(a.getAttribute('href').slice(1));if(!t)return;e.preventDefault();t.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})});
+
+/* ---------- symulator ---------- */
+const lab=$('#symulator'),svg=$('#stage'),cam=$('#cam'),world=$('#world'),front=$('#front'),rear=$('#rear'),
+ wedge=$('#wedge'),home=$('#home'),chair=$('#chair'),pusher=$('#pusher'),pushFx=$('#pushFx'),
+ ang=$('#ang'),chipT=$('#chipT'),shackle=$('#shackle'),mlab=$('#mlab'),mval=$('#mval'),mnote=$('#mnote'),bar=$('#bar'),
+ hold=$('#hold'),holdT=$('#holdT'),segs=$$('.segs i',hold),hint=$('#hint'),hud=$('#hud'),sT=$('#sT'),sP=$('#sP'),
+ pres=$('#pres'),steps=$('#steps'),stepLi=$$('li',steps),demoB=$('#demo'),tabs=$$('.tabs button'),presB=$$('#pres button');
+const MODES={ride:{z:1,c:-130,f:0,T:null},push:{z:.92,c:-150,f:0,T:90},lift:{z:.64,c:0,f:1,T:90}};
+const STYLES={freestyle:[15,-15],freeride:[21,-6],carving:[27,12]};
+const COPY={
+ ride:{h:'Widok z góry. Nos deski po prawej.',t:'Twój kąt, ustawiany co 3°',p:'Wybierz styl albo odblokuj wiązanie i ustaw własny kąt. Przód zmieniasz na postoju, tył zostaje jak był.',drag:'Złap but i ustaw kąt.'},
+ push:{h:'Widok z góry. Jedziesz w prawo.',t:'Płaski dojazd? Odpychasz się jak na deskorolce',p:'Odblokuj, obróć przednią stopę na wprost i odpychaj się tylną. Przedni but cały czas zostaje w wiązaniu.',drag:'Złap but i obróć go na wprost.'},
+ lift:{h:'Widok z góry. Siedzisz na krześle, stopa na wprost.',t:'Na krześle deska wisi prosto',p:'Obróć wiązanie, a deska ustawi się wzdłuż stopy zamiast w poprzek krzesła. W tej scenie stopa stoi w miejscu, a obraca się deska.',drag:'Złap deskę i ustaw ją wzdłuż stopy.'}};
+const S={mode:'ride',theta:15,r:15,ride:15,rear:-15,rr:-15,locked:true,z:1,c:-130,f:0,steps:[0,0,0],tok:0,drag:false,pa:0,hold:0,skip:false,style:'freestyle',msg:''};
+const fmt=a=>{a=Math.round(a);return(a>0?'+':a<0?'−':'')+Math.abs(a)+'°'};
+const pt=(a,r)=>{const t=(a-90)*Math.PI/180;return[+(r*Math.cos(t)).toFixed(1),+(r*Math.sin(t)).toFixed(1)]};
+
+// podziałka co 3°
+const ticks=$('#ticks'),labels=[];
+for(let a=-180;a<180;a+=3){const inR=a>=-30&&a<=90,mj=inR&&a%15===0,l=document.createElementNS(NS,'line');
+ l.setAttribute('y1',-166);l.setAttribute('y2',mj?-190:-177);l.setAttribute('transform','rotate('+a+')');l.setAttribute('class','tk'+(inR?' in':'')+(mj?' mj':''));ticks.appendChild(l)}
+[-30,0,30,60,90].forEach(a=>{const t=document.createElementNS(NS,'text'),[x,y]=pt(a,244);t.setAttribute('x',x);t.setAttribute('y',y);t.setAttribute('class','dl');t.textContent=(a<0?'−':'')+Math.abs(a)+'°';ticks.appendChild(t);labels.push({t,x,y})});
+// śnieg w scenie dojazdu
+const flakes=[];for(let i=0;i<34;i++){const el=document.createElementNS(NS,'rect'),s=5+Math.random()*6,o={x:-780+Math.random()*1220,y:(i%2?1:-1)*(150+Math.random()*300),s,el};
+ el.setAttribute('width',s);el.setAttribute('height',s);el.setAttribute('y',o.y);el.setAttribute('x',o.x);el.setAttribute('fill',i%5===0?'#F1F4F6':'#4A515B');pushFx.appendChild(el);flakes.push(o)}
+
+/* dither: fala pikseli przy zmianie sceny i przy zatrzasku */
+const fxc=$('#fx'),g=fxc.getContext('2d'),N=64,B=[[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]];let fxs=null;
+function fx(kind,col){if(RM)return;fxs={kind,col,t0:performance.now(),dur:kind==='sweep'?720:440}}
+function center(){const ph=-S.r*S.f*Math.PI/180;return[400+S.z*-S.c*Math.cos(ph),400+S.z*-S.c*Math.sin(ph)]}
+function drawFx(now){if(!fxs)return;const t=(now-fxs.t0)/fxs.dur;g.clearRect(0,0,N,N);if(t>=1){fxs=null;return}
+ const sw=fxs.kind==='sweep',[cx,cy]=center(),ox=cx/800*N,oy=cy/800*N,band=sw?.42:.15,head=sw?t*(1+band):.04+t*.5;
+ for(let j=0;j<N;j++)for(let i=0;i<N;i++){const p=sw?(i*.8+j*.6)/(N*1.4):Math.hypot(i-ox,j-oy)/N,d=head-p;if(d<0||d>band)continue;
+  if((1-d/band)*17<=B[j&3][i&3]+1)continue;g.fillStyle=sw?(d<band*.16?'#F1F4F6':d<band*.55?'#F2B21A':'#3D7BFF'):fxs.col;g.fillRect(i,j,1,1)}}
+
+function say(m){S.msg=m;hint.textContent=m}
+function baseHint(){return S.locked?'Zablokowane na '+fmt(S.theta)+'. Przytrzymaj kontroler, żeby zwolnić obrót.':'Odblokowane. '+COPY[S.mode].drag}
+function setSegs(p){const n=Math.ceil(p*12);segs.forEach((s,i)=>s.classList.toggle('on',i<n))}
+function ui(){const M=MODES[S.mode],C=COPY[S.mode];
+ lab.classList.toggle('un',!S.locked);svg.dataset.mode=S.mode;
+ tabs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===S.mode));
+ chipT.textContent=S.locked?'Zablokowane':'Odblokowane';shackle.setAttribute('d',S.locked?'M5.5 7V5a2.5 2.5 0 015 0v2':'M5.5 7V5a2.5 2.5 0 015 0');
+ holdT.textContent=S.locked?'Przytrzymaj, żeby odblokować':'Zablokuj wiązanie';if(S.locked)setSegs(0);
+ hud.textContent=C.h;sT.textContent=C.t;sP.textContent=C.p;
+ const ride=S.mode==='ride';pres.hidden=!ride;steps.hidden=ride;demoB.hidden=ride;bar.hidden=ride;
+ presB.forEach(b=>b.setAttribute('aria-pressed',ride&&b.dataset.style===S.style));
+ stepLi.forEach((li,i)=>li.classList.toggle('done',!!S.steps[i]));
+ home.setAttribute('transform','rotate('+S.ride+')');
+ say(S.steps[2]?'Gotowe. Wiązanie zablokowane na '+fmt(S.theta)+', możesz jechać.':baseHint());live=''}
+function setTheta(v){v=Math.max(-30,Math.min(90,v));if(Math.round(v/3)!==Math.round(S.theta/3)&&S.drag){try{navigator.vibrate&&navigator.vibrate(4)}catch(_){}}
+ S.theta=v;const M=MODES[S.mode];if(M.T!=null&&S.steps[0]&&!S.steps[1]&&Math.abs(v-M.T)<=3){S.steps[1]=1;stepLi[1].classList.add('done')}}
+function unlock(){if(!S.locked)return;S.locked=false;S.steps=[1,S.steps[1],0];fx('ring','#F2B21A');ui()}
+function lock(){if(S.locked)return;S.drag=false;S.theta=Math.round(S.theta/3)*3;S.locked=true;
+ if(S.mode==='ride'){S.ride=S.theta;S.style=Object.keys(STYLES).find(k=>STYLES[k][0]===S.ride&&STYLES[k][1]===S.rear)||null}
+ else if(S.steps[1]&&S.theta===S.ride)S.steps[2]=1;
+ fx('ring','#5C9BFF');ui();
+ if(S.mode!=='ride'&&!S.steps[2]&&S.theta!==S.ride)say('Zablokowane na '+fmt(S.theta)+'. Przed zjazdem wróć do swojego kąta '+fmt(S.ride)+'.')}
+function setMode(m){if(m===S.mode)return;S.tok++;S.mode=m;S.theta=S.ride;S.locked=true;S.drag=false;S.steps=[0,0,0];fx('sweep');ui()}
+function nudge(){hold.classList.remove('no');void hold.offsetWidth;hold.classList.add('no');say('Wiązanie jest zablokowane. Najpierw przytrzymaj kontroler.')}
+
+let live='';
+function draw(now,dt){const M=MODES[S.mode],k=RM?1:1-Math.pow(.001,dt/620),kt=RM?1:S.drag?.55:1-Math.pow(.001,dt/300);
+ S.z+=(M.z-S.z)*k;S.c+=(M.c-S.c)*k;S.f+=(M.f-S.f)*k;S.r+=(S.theta-S.r)*kt;S.rr+=(S.rear-S.rr)*k;
+ const phi=-S.r*S.f;
+ cam.setAttribute('transform','translate(400 400) scale('+S.z.toFixed(4)+')');
+ world.setAttribute('transform','rotate('+phi.toFixed(2)+') translate('+(-S.c).toFixed(1)+' 0)');
+ front.setAttribute('transform','rotate('+S.r.toFixed(2)+')');
+ rear.setAttribute('transform','translate(-460 0) rotate('+S.rr.toFixed(2)+')');
+ const T=M.T==null?S.ride:M.T,dd=Math.abs(T-S.r);
+ if(dd>1.5){const a1=Math.min(T,S.r),a2=Math.max(T,S.r);wedge.setAttribute('d','M0 0L'+pt(a1,150)+'A150 150 0 0 1 '+pt(a2,150)+'Z');wedge.style.opacity=1}else wedge.style.opacity=0;
+ const fs=(24/S.z).toFixed(1)+'px';labels.forEach(o=>{o.t.setAttribute('transform','rotate('+(-phi).toFixed(2)+' '+o.x+' '+o.y+')');o.t.style.fontSize=fs});
+ if(S.mode==='push'){if(RM){pusher.setAttribute('transform','translate(-210 226) rotate(90)')}else{
+   const al=1-Math.min(1,Math.abs(90-S.r)/75),v=(.1+.5*al)*dt;flakes.forEach(o=>{o.x-=v*(.5+o.s/11);if(o.x<-800)o.x=440;o.el.setAttribute('x',o.x.toFixed(1))});
+   const p=(now%1250)/1250;let x,op=1,sc=1;if(p<.6)x=-120-190*(p/.6);else{const q=(p-.6)/.4;x=-310+190*q*q*(3-2*q);op=.4;sc=.92}
+   pusher.setAttribute('transform','translate('+x.toFixed(1)+' 226) rotate(90) scale('+sc+')');pusher.style.opacity=op}}
+ if(S.mode==='lift')chair.classList.toggle('hit',S.r<66);
+ // odczyty
+ const a=Math.round(S.r),d=Math.round(Math.abs(90-S.r)),key=S.mode+a+S.locked+S.rear;
+ if(key!==live){live=key;ang.textContent=fmt(a);ang.style.fontVariationSettings='"wdth" '+Math.round(62+(a+30)/120*63);
+  svg.setAttribute('aria-valuenow',a);svg.setAttribute('aria-valuetext',fmt(a)+', '+(S.locked?'zablokowane':'odblokowane'));
+  if(S.mode==='ride'){mlab.textContent='Przód / tył';mval.textContent=fmt(a)+' / '+fmt(S.rear);mnote.textContent='Regulacja co 3°.'}
+  else{const ok=d<=3;mlab.textContent=S.mode==='push'?'Stopa względem kierunku jazdy':'Deska względem stopy';mval.textContent=d+'°';
+   bar.classList.toggle('ok',ok);bar.firstElementChild.style.width=Math.max(4,100-d/120*100)+'%';
+   mnote.textContent=S.mode==='push'?(ok?'Stopa na wprost. Obie nogi patrzą w kierunku jazdy.':d>40?'Stopa stoi w poprzek kierunku jazdy.':'Jeszcze kawałek.')
+    :(ok?'Deska wisi prosto i nie zahacza o sąsiadów.':S.r<66?'Deska wisi w poprzek krzesła.':'Prawie prosto.')}}
+ if(S.hold){const p=(now-S.hold)/450;setSegs(Math.min(1,p));if(p>=1){S.hold=0;S.skip=true;unlock()}}
+ drawFx(now)}
+
+let last=performance.now(),run=false,vis=true;
+function loop(now){if(!vis){run=false;return}draw(now,Math.min(50,now-last));last=now;requestAnimationFrame(loop)}
+function start(){if(!run){run=true;last=performance.now();requestAnimationFrame(loop)}}
+if('IntersectionObserver'in window)new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis)start()},{rootMargin:'120px'}).observe(lab);
+ui();start();
+
+// obracanie: kąt wskaźnika względem środka wiązania
+function pang(e){const r=svg.getBoundingClientRect(),[cx,cy]=center(),x=(e.clientX-r.left)/r.width*800-cx,y=(e.clientY-r.top)/r.height*800-cy;return Math.hypot(x,y)<26?null:Math.atan2(y,x)*180/Math.PI}
+svg.addEventListener('pointerdown',e=>{if(S.locked)return;S.tok++;const a=pang(e);if(a==null)return;S.drag=true;S.pa=a;try{svg.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()});
+svg.addEventListener('pointermove',e=>{if(!S.drag)return;const a=pang(e);if(a==null)return;let d=a-S.pa;if(d>180)d-=360;if(d<-180)d+=360;S.pa=a;setTheta(S.theta+d*(S.f>.5?-1:1))});
+['pointerup','pointercancel','lostpointercapture'].forEach(t=>svg.addEventListener(t,()=>{S.drag=false}));
+svg.addEventListener('click',()=>{if(S.locked)nudge()});
+svg.addEventListener('keydown',e=>{const k=e.key,d=k==='ArrowRight'||k==='ArrowUp'?3:k==='ArrowLeft'||k==='ArrowDown'?-3:0;if(!d)return;e.preventDefault();if(S.locked){nudge();return}S.tok++;setTheta(Math.round(S.theta/3)*3+d)});
+
+// kontroler: przytrzymanie odblokowuje, kliknięcie blokuje
+hold.addEventListener('pointerdown',e=>{S.tok++;if(S.locked){S.hold=performance.now();try{hold.setPointerCapture(e.pointerId)}catch(_){}}});
+['pointerup','pointercancel'].forEach(t=>hold.addEventListener(t,()=>{if(S.hold){S.hold=0;setSegs(0);say('Przytrzymaj trochę dłużej.')}setTimeout(()=>{S.skip=false},90)}));
+hold.addEventListener('click',e=>{if(S.skip){S.skip=false;return}if(e.detail===0){S.locked?unlock():lock();return}if(!S.locked)lock()});
+hold.addEventListener('contextmenu',e=>e.preventDefault());
+
+tabs.forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
+presB.forEach(b=>b.addEventListener('click',()=>{S.tok++;const st=STYLES[b.dataset.style];S.ride=st[0];S.rear=st[1];S.theta=S.ride;S.locked=true;S.style=b.dataset.style;fx('ring','#5C9BFF');ui()}));
+
+// pokaz całego ruchu
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+function tween(to,ms,ok){return new Promise(res=>{const a=S.theta,t0=performance.now();(function st(n){if(!ok())return res();const u=Math.min(1,Math.max(0,(n-t0)/ms)),e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;setTheta(a+(to-a)*e);u<1?requestAnimationFrame(st):res()})(t0)})}
+demoB.addEventListener('click',async()=>{const k=++S.tok,ok=()=>k===S.tok,T=MODES[S.mode].T;if(T==null)return;
+ if(!S.locked&&S.theta!==S.ride){await tween(S.ride,500,ok);if(!ok())return}
+ unlock();await wait(650);if(!ok())return;await tween(T,RM?1:1000,ok);if(!ok())return;await wait(1700);if(!ok())return;await tween(S.ride,RM?1:1000,ok);if(!ok())return;await wait(250);if(!ok())return;lock()});
+
+/* ---------- budowa: pinezki i lista ---------- */
+const pins=$$('.pin'),parts=$$('.part');
+function act(i){pins.forEach((p,j)=>p.classList.toggle('on',j===i));parts.forEach((p,j)=>p.classList.toggle('on',j===i))}
+pins.forEach((p,i)=>['click','pointerenter','focus'].forEach(t=>p.addEventListener(t,()=>act(i))));
+parts.forEach((p,i)=>['click','pointerenter','focus'].forEach(t=>p.addEventListener(t,()=>act(i))));
+
+/* ---------- dopasowanie ---------- */
+const fit=$('#fit'),res=$('#res'),resT=$('#resT'),resA=$('#resA');
+fit.addEventListener('submit',e=>e.preventDefault());
+fit.addEventListener('change',()=>{const v=[1,2,3,4].map(n=>{const c=fit.querySelector('input[name=q'+n+']:checked');return c?c.value:''}),left=v.filter(x=>!x).length;
+ res.classList.remove('ok');
+ if(v.includes('n')){resT.textContent='Tej konstrukcji QuickSett 3.0 nie obsługuje. Jeśli nie masz pewności, wyślij zdjęcie, potwierdzimy to.';resA.textContent='Wyślij zdjęcie wiązania';resA.href='#kontakt'}
+ else if(left){resT.textContent=left===1?'Zostało jedno pytanie.':'Zostały '+left+' pytania.';resA.textContent='Dobierz pierścień w sklepie';resA.href='https://go4snowboard.pl/?fit=guided#product'}
+ else if(v.includes('u')){resT.textContent='Wyślij zdjęcie wiązania. Sprawdzimy je przed zakupem.';resA.textContent='Wyślij zdjęcie wiązania';resA.href='#kontakt'}
+ else{res.classList.add('ok');resT.textContent='Wygląda dobrze. Teraz dobierz pierścień do modelu wiązania.';resA.textContent='Dobierz pierścień w sklepie';resA.href='https://go4snowboard.pl/?fit=guided#product'}});
+
+/* ---------- filmy grają tylko w kadrze ---------- */
+const vids=$$('video');
+if(!RM&&'IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){const p=v.play();p&&p.catch(()=>{v.controls=true})}else v.pause()}),{threshold:.35});vids.forEach(v=>io.observe(v))}
+else vids.forEach(v=>{v.controls=true});
+})();
+</script>
+<script>
+(()=>{'use strict';
+/* ====== sceny: góry (WebGL), park i śnieg (canvas 2D) ====== */
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,COARSE=matchMedia('(pointer:coarse)').matches;
+const DPR=Math.min(2,window.devicePixelRatio||1);
+const lerp=(a,b,t)=>a+(b-a)*t,clamp=(v,a,b)=>v<a?a:v>b?b:v,ss=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x)};
+const hsh=n=>{const s=Math.sin(n*127.1+311.7)*43758.5453;return s-Math.floor(s)};
+let ptr=0,ptrS=0;
+addEventListener('pointermove',e=>{ptr=(e.clientX/innerWidth-.5)*2},{passive:true});
+function fit(cv,w,h){cv.width=Math.max(2,Math.round(w*DPR));cv.height=Math.max(2,Math.round(h*DPR));const c=cv.getContext('2d');c.setTransform(DPR,0,0,DPR,0,0);return c}
+
+/* ---------- góry: teren liczony promieniem w shaderze ---------- */
+const FS=`
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+uniform vec2 R;uniform float T;uniform vec3 C;uniform vec2 L;uniform float M;uniform float S;uniform float O;
+float h21(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
+float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1.,0.)),f.x),mix(h21(i+vec2(0.,1.)),h21(i+vec2(1.,1.)),f.x),f.y);}
+float vy(vec2 p){return abs(p.x+sin(p.y*.33)*.7);}
+float H(vec2 p,int n){vec2 q=p*.34+S;float a=.5,s=0.,w=1.;
+ for(int i=0;i<9;i++){if(i>=n)break;float v=ns(q);v=1.-abs(2.*v-1.);v=v*v*w;w=clamp(v*1.8,0.,1.);s+=a*v;a*=.5;q=mat2(.8,-.6,.6,.8)*q*2.03;}
+ return s*(.26+2.7*smoothstep(.15,3.4,vy(p)));}
+void main(){
+ vec2 uv=(gl_FragCoord.xy-.5*R)/min(R.y,R.x*1.15);uv.y+=O;
+ vec3 ro=vec3(C.x,0.,C.z);ro.x-=sin(ro.z*.33)*.7;ro.y=H(ro.xz,4)+C.y;
+ float cy=cos(L.x),sy=sin(L.x),cp=cos(L.y),sp=sin(L.y);
+ vec3 fw=vec3(sy*cp,sp,cy*cp),rt=normalize(vec3(fw.z,0.,-fw.x)),up=cross(fw,rt);
+ vec3 rd=normalize(fw*1.35+rt*uv.x+up*uv.y);
+ vec3 sun=normalize(mix(vec3(.5,.46,.73),vec3(.62,.07,.78),M));
+ float sd=max(dot(rd,sun),0.);
+ vec3 zen=mix(vec3(.05,.24,.66),vec3(.06,.07,.2),M),hor=mix(vec3(.68,.84,.98),vec3(1.,.56,.38),M);
+ vec3 sc=mix(vec3(1.,.95,.84),vec3(1.,.5,.28),M);
+ vec3 col=mix(hor,zen,pow(clamp(rd.y*1.9+.04,0.,1.),.6));
+ col+=sc*(pow(sd,600.)*4.+pow(sd,24.)*.3+pow(sd,5.)*.1);
+ if(rd.y>0.){vec2 c=rd.xz/(rd.y+.14)*1.3+vec2(T*.008,3.);float k=ns(c)*.55+ns(c*2.4)*.3+ns(c*5.3)*.15;k=smoothstep(.56,.86,k)*smoothstep(0.,.22,rd.y);col=mix(col,mix(vec3(1.),vec3(1.,.66,.55),M),k*.5);}
+ float t=.06,d=0.;bool hit=false;
+ for(int i=0;i<72;i++){vec3 p=ro+rd*t;d=p.y-H(p.xz,5);if(d<.0016*t){hit=true;break;}t+=d*.4+.0015*t;if(t>24.)break;}
+ if(hit){vec3 p=ro+rd*t;float e=.0025*t+.002;
+  vec3 n=normalize(vec3(H(p.xz-vec2(e,0.),8)-H(p.xz+vec2(e,0.),8),2.*e,H(p.xz-vec2(0.,e),8)-H(p.xz+vec2(0.,e),8)));
+  float sh=1.,st=.04;for(int i=0;i<12;i++){vec3 q=p+sun*st;float hh=q.y-H(q.xz,4);sh=min(sh,9.*hh/st);st+=clamp(hh,.03,.5);if(sh<.02)break;}sh=clamp(sh,0.,1.);
+  float dif=clamp(dot(n,sun),0.,1.)*sh,amb=.45+.55*n.y;
+  float rock=1.-smoothstep(.5,.64,n.y+(ns(p.xz*11.)-.5)*.14);
+  float tree=(1.-smoothstep(.52,.78,p.y+ns(p.xz*2.6)*.3))*smoothstep(.5,.78,n.y)*smoothstep(.35,1.1,vy(p.xz))*smoothstep(.25,.7,ns(p.xz*16.));
+  vec3 alb=mix(vec3(.92,.95,1.),mix(vec3(.13,.12,.13),vec3(.3,.26,.24),ns(p.xz*14.)),rock);
+  alb=mix(alb,vec3(.03,.06,.055),tree*.9);
+  vec3 skc=mix(vec3(.38,.56,.95),vec3(.28,.24,.5),M);
+  vec3 c=alb*(dif*sc*1.55+amb*skc*.8);
+  float fog=1.-exp(-t*t*.0042);
+  col=mix(c,mix(hor,zen,.18)+sc*pow(sd,6.)*.18,fog);}
+ col=1.-exp(-col*1.55);
+ col=pow(col,vec3(.9));
+ col+=(h21(gl_FragCoord.xy+fract(T)*61.)-.5)*.012;
+ gl_FragColor=vec4(col,1.);}`;
+function Sky(cv,o){let gl=null;try{gl=cv.getContext('webgl',{antialias:false,alpha:false,powerPreference:'low-power'})}catch(_){}
+ if(!gl)return null;
+ const sh=(t,s)=>{const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS)){console.error('shader',gl.getShaderInfoLog(x));return null}return x};
+ const vs=sh(gl.VERTEX_SHADER,'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'),fs=sh(gl.FRAGMENT_SHADER,FS);if(!vs||!fs)return null;
+ const pr=gl.createProgram();gl.attachShader(pr,vs);gl.attachShader(pr,fs);gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return null;gl.useProgram(pr);
+ gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+ const loc=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+ const U={};['R','T','C','L','M','S','O'].forEach(n=>{U[n]=gl.getUniformLocation(pr,n)});
+ const st=Object.assign({mood:0,seed:0,cam:[0,.3,0],yaw:0,pitch:.08,oy:0},o);let last=0,key='';
+ cv.style.opacity=1;
+ return{st,size(w,h){const k=Math.min(1,Math.sqrt((window.SKY_PX||(COARSE?190000:420000))/Math.max(1,w*h)));cv.width=Math.max(2,Math.round(w*k));cv.height=Math.max(2,Math.round(h*k));gl.viewport(0,0,cv.width,cv.height);key=''},
+  draw(now){const k=st.cam.map(v=>v.toFixed(3))+'|'+st.yaw.toFixed(4)+'|'+st.pitch.toFixed(4)+'|'+st.mood.toFixed(3);if(now-last<30||(k===key&&now-last<(RM?1e12:170)))return;key=k;last=now;
+   gl.uniform2f(U.R,cv.width,cv.height);gl.uniform1f(U.T,RM?0:now/1000);gl.uniform3f(U.C,st.cam[0],st.cam[1],st.cam[2]);gl.uniform2f(U.L,st.yaw,st.pitch);gl.uniform1f(U.M,st.mood);gl.uniform1f(U.S,st.seed);gl.uniform1f(U.O,st.oy);gl.drawArrays(gl.TRIANGLES,0,3)}}}
+
+/* ---------- śnieg: pył spod deski i płatki ---------- */
+function Spray(){const P=[];return{
+ emit(x,y,vx,vy,n,sp){for(let i=0;i<n&&P.length<320;i++)P.push({x,y,vx:vx+(Math.random()-.5)*sp,vy:vy-Math.random()*sp*.7,l:1,r:2+Math.random()*5})},
+ draw(c,dt){c.fillStyle='#fff';for(let i=P.length-1;i>=0;i--){const p=P[i];p.vy+=520*dt;p.vx*=1-1.6*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.l-=dt*1.5;if(p.l<=0){P.splice(i,1);continue}c.globalAlpha=p.l*.75;c.beginPath();c.arc(p.x,p.y,p.r*(1.6-p.l*.6),0,6.283);c.fill()}c.globalAlpha=1}}}
+function Flakes(n){const F=[];for(let i=0;i<n;i++)F.push({x:Math.random(),y:Math.random(),z:.25+Math.random()*.75,p:Math.random()*6.28});return{
+ draw(c,W,H,dt,now,wind){c.fillStyle='#fff';for(const f of F){if(!RM){f.y+=dt*(.03+.1*f.z*f.z);f.x+=dt*(wind*.03+.012)*f.z+Math.sin(now*.0012+f.p)*.0004;if(f.y>1.02){f.y=-.02;f.x=Math.random()}if(f.x>1.02)f.x=-.02;else if(f.x<-.02)f.x=1.02}
+  c.globalAlpha=.3+.6*f.z;c.beginPath();c.arc(f.x*W,f.y*H,.6+f.z*f.z*2.4,0,6.283);c.fill()}c.globalAlpha=1}}}
+
+/* ---------- teren: profil stoku z ostrymi krawędziami hopek ---------- */
+function prof(P){const n=P.length,sec=[],m=[];for(let i=0;i<n-1;i++)sec[i]=(P[i+1][1]-P[i][1])/(P[i+1][0]-P[i][0]);
+ for(let i=0;i<n;i++)m[i]=i===0?sec[0]:i===n-1?sec[n-2]:(P[i+1][1]-P[i-1][1])/(P[i+1][0]-P[i-1][0]);
+ let j=0;return x=>{if(x<=P[0][0])return P[0][1]+(x-P[0][0])*sec[0];if(x>=P[n-1][0])return P[n-1][1];
+  if(x<P[j][0]||x>P[j+1][0]){j=0;while(j<n-2&&x>P[j+1][0])j++}
+  const a=P[j],b=P[j+1],h=b[0]-a[0],t=(x-a[0])/h,m0=(a[2]?sec[j]:m[j])*h,m1=(b[2]?sec[j]:m[j+1])*h,t2=t*t,t3=t2*t;
+  return(2*t3-3*t2+1)*a[1]+(t3-2*t2+t)*m0+(-2*t3+3*t2)*b[1]+(t3-t2)*m1}}
+function kin(g,ks,x){for(const k of ks)if(x>=k.xt&&x<k.xl){const u=(x-k.xt)/(k.xl-k.xt);return{y:lerp(g(k.xt-.5),g(k.xl),u)-4*k.h*u*(1-u),ang:lerp(k.a0,k.a1,u),air:u,k}}
+ return{y:g(x),ang:Math.atan((g(x)-g(x-5))/5),air:-1,k:null}}
+function kick(g,xt,xl,h){return{xt,xl,h,a0:Math.atan((g(xt-.5)-g(xt-8))/7.5),a1:Math.atan((g(xl+4)-g(xl-4))/8)}}
+function ground(c,g,x0,x1,yTop,yBot,base){const st=4,xs=[],ys=[],sh=[];for(let x=x0;x<=x1+st;x+=st){xs.push(x);ys.push(g(x))}
+ const n=xs.length;for(let i=0;i<n;i++){const dy=(ys[Math.min(i+1,n-1)]-ys[Math.max(i-1,0)])/2;sh.push(clamp(.98-(dy*.55+st*.83)/Math.hypot(st,dy)*1.18,0,1))}
+ for(let k=0;k<2;k++)for(let i=1;i<n-1;i++)sh[i]=(sh[i-1]+2*sh[i]+sh[i+1])/4;
+ const top=()=>{c.beginPath();c.moveTo(xs[0],ys[0]);for(let i=1;i<n;i++)c.lineTo(xs[i],ys[i])};
+ top();c.lineTo(xs[n-1],yBot);c.lineTo(xs[0],yBot);c.closePath();
+ const gr=c.createLinearGradient(0,yTop,0,yBot);gr.addColorStop(0,'#FFFFFF');gr.addColorStop(1,base);c.fillStyle=gr;c.fill();
+ [[12,.3],[30,.2],[64,.12]].forEach(q=>{top();for(let i=n-1;i>=0;i--)c.lineTo(xs[i],ys[i]+q[0]*sh[i]);c.closePath();c.fillStyle='rgba(104,146,210,'+q[1]+')';c.fill()});
+ c.strokeStyle='#fff';c.lineWidth=2;c.lineJoin='round';top();c.stroke()}
+function mark(c,g,x,U,col){c.strokeStyle='#3D7BFF';c.lineWidth=2;c.lineCap='round';c.beginPath();c.moveTo(x-20*U,g(x-20*U)+1);for(let i=-15;i<=0;i+=5)c.lineTo(x+i*U,g(x+i*U-.5)+1);c.stroke();
+ const fx=x-46*U,fy=g(fx);c.strokeStyle='#2A2E35';c.lineWidth=2;c.beginPath();c.moveTo(fx,fy);c.lineTo(fx,fy-34*U);c.stroke();c.fillStyle=col;c.beginPath();c.moveTo(fx,fy-34*U);c.lineTo(fx+16*U,fy-28*U);c.lineTo(fx,fy-22*U);c.closePath();c.fill()}
+function pine(c,x,y,h,t){const w=h*.44;c.fillStyle='rgb('+Math.round(lerp(16,120,t))+','+Math.round(lerp(40,146,t))+','+Math.round(lerp(34,170,t))+')';
+ c.fillRect(x-h*.02,y-h*.14,h*.04,h*.14);
+ for(let i=0;i<4;i++){const ty=y-h*(.12+i*.2),tw=w*(1-i*.2),th=h*.36;c.beginPath();c.moveTo(x-tw/2,ty);c.lineTo(x,ty-th);c.lineTo(x+tw/2,ty);c.closePath();c.fill()}
+ c.fillStyle='rgba(255,255,255,'+(.85-.45*t).toFixed(2)+')';
+ for(let i=0;i<4;i++){const ty=y-h*(.12+i*.2),tw=w*(1-i*.2),th=h*.36;c.beginPath();c.moveTo(x+tw*.04,ty-th*.96);c.lineTo(x+tw*.44,ty-th*.1);c.lineTo(x+tw*.14,ty-th*.3);c.closePath();c.fill()}}
+
+/* ---------- rider: sylwetka z przegubami, deska, krzesło ---------- */
+const JK='#0B0D10',PT='#DDA017',PT2='#A97808',GG='#F2B21A';
+const POSE={
+ ride:{fF:[26,-6],fB:[-26,-6],kF:[32,-42],kB:[-32,-42],hp:[-2,-74],sh:[2,-118],hd:[6,-141],eF:[30,-102],hF:[50,-84],eB:[-26,-100],hB:[-46,-82]},
+ low:{fF:[26,-6],fB:[-26,-6],kF:[38,-36],kB:[-38,-36],hp:[-2,-56],sh:[5,-96],hd:[10,-118],eF:[34,-78],hF:[54,-62],eB:[-26,-76],hB:[-46,-58]},
+ grab:{fF:[26,-6],fB:[-26,-6],kF:[40,-34],kB:[-40,-34],hp:[0,-50],sh:[3,-90],hd:[6,-113],eF:[34,-104],hF:[50,-130],eB:[-20,-58],hB:[-6,-10]},
+ tall:{fF:[26,-6],fB:[-26,-6],kF:[29,-46],kB:[-29,-46],hp:[0,-88],sh:[0,-134],hd:[2,-157],eF:[34,-128],hF:[56,-140],eB:[-34,-128],hB:[-56,-140]}};
+function mix2(a,b,t){if(t<=0)return a;const o={};for(const k in a)o[k]=[lerp(a[k][0],b[k][0],t),lerp(a[k][1],b[k][1],t)];return o}
+function seg(c,p,w,col){c.strokeStyle=col;c.lineWidth=w;c.beginPath();c.moveTo(p[0][0],p[0][1]);for(let i=1;i<p.length;i++)c.lineTo(p[i][0],p[i][1]);c.stroke()}
+function dot(c,p,r,col){c.fillStyle=col;c.beginPath();c.arc(p[0],p[1],r,0,6.283);c.fill()}
+function board(c){c.lineCap='round';c.lineJoin='round';const d=()=>{c.beginPath();c.moveTo(-82,-11);c.quadraticCurveTo(-74,-1,-60,-1);c.lineTo(60,-1);c.quadraticCurveTo(74,-1,82,-11);c.stroke()};
+ c.strokeStyle=JK;c.lineWidth=6;d();c.save();c.translate(0,2.4);c.strokeStyle='#5C9BFF';c.lineWidth=1.6;d();c.restore();
+ c.fillStyle='#2A2E35';c.fillRect(-35,-11,18,8);c.fillRect(17,-11,18,8)}
+function front(c,P){c.lineCap='round';c.lineJoin='round';const hp=P.hp,sh=P.sh;
+ seg(c,[[hp[0]-9,hp[1]],P.kB,P.fB],15,PT2);seg(c,[[hp[0]+9,hp[1]],P.kF,P.fF],15,PT);
+ c.fillStyle=JK;c.fillRect(P.fB[0]-10,P.fB[1]-9,20,11);c.fillRect(P.fF[0]-10,P.fF[1]-9,20,11);
+ seg(c,[[hp[0],hp[1]-6],[sh[0],sh[1]+6]],32,JK);
+ seg(c,[[sh[0]-15,sh[1]+6],P.eB,P.hB],11,JK);seg(c,[[sh[0]+15,sh[1]+6],P.eF,P.hF],11,JK);
+ dot(c,P.hB,6.5,JK);dot(c,P.hF,6.5,JK);dot(c,P.hd,12.5,JK);c.fillStyle=GG;c.fillRect(P.hd[0]-8,P.hd[1]-5,16,6)}
+function ik(h,f,a,b,s){const dx=f[0]-h[0],dy=f[1]-h[1],d=Math.max(1,Math.min(a+b-.5,Math.hypot(dx,dy))),th=Math.atan2(dy,dx),ph=Math.acos(clamp((a*a+d*d-b*b)/(2*a*d),-1,1))*s;return[h[0]+a*Math.cos(th+ph),h[1]+a*Math.sin(th+ph)]}
+function pusher(c,ph,glide){c.lineCap='round';c.lineJoin='round';
+ const st=ph<.55,u=st?ph/.55:(ph-.55)/.45,bob=glide?0:Math.sin(ph*6.283)*2.5;
+ const hp=[10,-80+bob],fF=[24,-6],fB=glide?[-6,-6]:st?[lerp(6,-54,u),4]:[lerp(-54,6,u),4-18*Math.sin(u*3.1416)];
+ const kF=ik(hp,fF,40,40,-1),kB=ik(hp,fB,40,40,-1),sh=[24,-120+bob],hd=[32,-142+bob],sw=glide?0:Math.cos(ph*6.283),s0=[sh[0],sh[1]+6];
+ const hN=[26+20*sw,-80],hA=[26-20*sw,-80],eN=ik(s0,hN,24,24,1),eA=ik(s0,hA,24,24,1);
+ seg(c,[s0,eA,hA],10,'#1A1D22');
+ seg(c,[hp,kB,fB],15,PT2);c.fillStyle=JK;c.fillRect(fB[0]-8,fB[1]-9,22,11);
+ board(c);c.lineCap='round';
+ seg(c,[hp,kF,fF],15,PT);c.fillStyle=JK;c.fillRect(fF[0]-8,fF[1]-9,22,11);
+ seg(c,[[hp[0],hp[1]-4],s0],27,JK);seg(c,[s0,eN,hN],11,JK);dot(c,hN,6.5,JK);
+ dot(c,hd,12.5,JK);c.fillStyle=GG;c.fillRect(hd[0]+3,hd[1]-5,10,6)}
+function sitter(c){c.lineCap='round';c.lineJoin='round';
+ const hp=[0,-8],sh=[-7,-52],hd=[-2,-75],kB=[27,-3],fB=[30,33],kF=[31,-7],fF=[37,31];
+ seg(c,[hp,kB,fB],15,PT2);c.fillStyle=JK;c.fillRect(fB[0]-8,fB[1]-4,22,11);
+ c.save();c.translate(fF[0]-20,fF[1]+12);c.rotate(-.12);board(c);c.restore();c.lineCap='round';
+ seg(c,[hp,kF,fF],15,PT);c.fillStyle=JK;c.fillRect(fF[0]-8,fF[1]-4,22,11);
+ seg(c,[[hp[0],hp[1]-4],[sh[0],sh[1]+6]],27,JK);seg(c,[[sh[0],sh[1]+8],[10,-34],[26,-30]],11,JK);dot(c,[26,-30],6.5,JK);
+ dot(c,hd,12.5,JK);c.fillStyle=GG;c.fillRect(hd[0]+3,hd[1]-5,10,6)}
+function chair(c){c.lineCap='round';c.lineJoin='round';c.strokeStyle='#1B1E23';c.lineWidth=5;c.beginPath();c.moveTo(-20,-44);c.lineTo(-15,2);c.lineTo(24,2);c.stroke();
+ c.lineWidth=4;c.beginPath();c.moveTo(-19,-44);c.quadraticCurveTo(-18,-100,2,-116);c.stroke();c.fillStyle='#1B1E23';c.fillRect(-5,-124,14,8)}
+function bar(c){c.strokeStyle='#1B1E23';c.lineWidth=3.5;c.lineCap='round';c.beginPath();c.moveTo(-18,-40);c.lineTo(28,-32);c.lineTo(34,40);c.stroke()}
+const squash=q=>Math.abs(q)<.16?(q<0?-.16:.16):q;
+function airPose(u,trickGrab){const gw=ss(.1,.3,u)*(1-ss(.68,.9,u));return mix2(mix2(POSE.ride,POSE.tall,ss(0,.08,u)*(1-ss(.1,.28,u))),POSE.grab,gw*trickGrab)}
+function shadow(c,g,x,y,rs){const hg=Math.max(0,g(x)-y),sx=x-hg*.5;c.fillStyle='rgba(40,70,130,'+(.2/(1+hg/110)).toFixed(3)+')';c.beginPath();c.ellipse(sx,g(sx)+3,62*rs/(1+hg/400),6*rs,0,0,6.283);c.fill()}
+
+/* ---------- 1. nagłówek: hopka na tle gór ---------- */
+function Hero(){const el=$('.hero');if(!el)return null;const skyC=$('.sky',el),fgC=$('.fg',el),blk=$('.hero-row',el);
+ const sky=Sky(skyC,{mood:0,seed:0,cam:[0,.34,0],yaw:0,pitch:.1,oy:0});
+ const TR=['Indy','Backside 360','Backflip'];
+ let c=null,W=0,H=0,U=1,yb=0,g=null,K=null,rs=.5,x=-400,idle=.5,trick=0,abs=0,tl=0,quick=false;const sp=Spray(),fl=Flakes(COARSE?60:110);
+ const me={el,vis:true,
+  size(){const r=el.getBoundingClientRect();if(!r.width)return;W=r.width;H=r.height;U=clamp(W/1100,.5,1);c=fit(fgC,W,H);
+   yb=Math.min(H*.7,blk.getBoundingClientRect().top-r.top-24-80*U);const xl=W<700?W*.4:W*.34;
+   g=prof([[xl-1100*U,yb-360*U],[xl-560*U,yb-170*U],[xl-250*U,yb-12*U],[xl-140*U,yb+6*U],[xl-50*U,yb-24*U],[xl,yb-66*U,1],[xl+5*U,yb-28*U,1],[xl+170*U,yb-24*U],[xl+300*U,yb+34*U],[xl+450*U,yb+72*U],[xl+640*U,yb+80*U],[xl+3000*U,yb+80*U]]);
+   K=kick(g,xl,xl+310*U,122*U);rs=Math.max(.42,U*.66);
+   if(sky){const s=skyC.getBoundingClientRect();sky.size(s.width,s.height)}},
+  next(){if(idle>0)idle=Math.min(idle,.05);else if(x>=K.xl){quick=true;x=W+1e4}else quick=true},
+  frame(now,dt){if(!c)return;const sy=clamp(window.scrollY/Math.max(1,H),0,1.2),v=330*U+130;
+   if(sky){sky.st.yaw=ptrS*.05;sky.st.pitch=.1+sy*.09;sky.draw(now)}
+   const px=x;let lip=false,land=false;
+   if(RM)x=lerp(K.xt,K.xl,.46);
+   else if(idle>0){idle-=dt;if(idle<=0)x=-110*rs}
+   else{x+=v*(x>=K.xt&&x<K.xl?.5:1)*dt;lip=px<K.xt&&x>=K.xt;land=px<K.xl&&x>=K.xl;if(x>W+130*rs){idle=quick?.15:2.4;quick=false;trick=(trick+1)%3}}
+   const on=RM||idle<=0,k=kin(g,[K],x);let P,ang=k.ang,sq=1;
+   if(k.air>=0){const u=k.air,e=ss(.06,.94,u);P=airPose(u,1);if(trick===0)ang-=.34*Math.sin(u*3.1416);else if(trick===1)sq=Math.cos(e*6.283);else ang-=e*6.283;tl=1}
+   else{abs*=Math.exp(-dt*5);tl=Math.max(0,tl-dt*1.2);const w=x<K.xt?ss(K.xt-210*U,K.xt-70*U,x)*(1-ss(K.xt-36*U,K.xt-4*U,x)):abs;P=mix2(POSE.ride,POSE.low,clamp(w,0,1))}
+   if(lip)sp.emit(K.xt,g(K.xt-.5),v*.3,-90,12,90);
+   if(land){sp.emit(x,k.y,v*.35,-120,44,260);abs=1}
+   if(!RM&&on&&k.air<0&&x>-40&&x<W+40&&Math.random()<.7)sp.emit(x-58*rs,k.y-2,-40,-30,1,70);
+   c.clearRect(0,0,W,H);
+   const ox=-ptrS*14,oy=sy*46,yf=s=>yb-(124+30*Math.sin((s-ox)*.004+1)+18*Math.sin((s-ox)*.011))*U+oy;
+   c.beginPath();c.moveTo(-10,H);for(let s=-10;s<=W+16;s+=16)c.lineTo(s,yf(s));c.lineTo(W+10,H);c.closePath();
+   const gf=c.createLinearGradient(0,yb-170*U,0,yb+40*U);gf.addColorStop(0,'#D3E1F2');gf.addColorStop(1,'#EDF2F8');c.fillStyle=gf;c.fill();
+   for(let i=0,n=Math.ceil((W+80)/24);i<n;i++){if(hsh(i+3)<.28)continue;const s=i*24+hsh(i)*26-40+ox;pine(c,s,yf(s)+3,(26+hsh(i+7)*44)*U,.42+hsh(i+5)*.2)}
+   ground(c,g,-12,W+12,yb-190*U,H+2,'#F1F4F6');mark(c,g,K.xt,U,'#F2B21A');
+   if(on)shadow(c,g,x,k.y,rs);
+   sp.draw(c,dt);
+   if(on){c.save();c.translate(x,k.y);c.rotate(ang);c.scale(rs*squash(sq),rs);board(c);front(c,P);c.restore()}
+   if(tl>0&&!RM){c.globalAlpha=Math.min(1,tl*1.5);c.fillStyle='#fff';c.font='800 '+Math.round(13+5*U)+'px Archivo,Arial,sans-serif';c.textAlign='center';c.shadowColor='rgba(8,30,80,.55)';c.shadowBlur=8;c.fillText(TR[trick],x,k.y-178*rs);c.shadowBlur=0;c.globalAlpha=1}
+   fl.draw(c,W,H,dt,now,ptrS)}};
+ el.addEventListener('click',e=>{if(e.target.closest('a'))return;me.next()});
+ return me}
+
+/* ---------- 2. przejazd: zjazd, hopki, dojazd, wyciąg ---------- */
+function Run(){const el=$('.run-stick');if(!el)return null;const track=$('.run-track'),skyC=$('.sky',el),fgC=$('.fg',el),steps=$$('.run-steps li'),desc=$('#runDesc'),hud=$('#runHud'),hudT=$('#runHudT'),foot=$('#runFoot'),play=$('#runPlay');
+ const sky=Sky(skyC,{mood:.04,seed:7.3,cam:[0,.36,2],yaw:-.14,pitch:.09,oy:.02});
+ const PTS=[[-500,-150],[0,0],[520,240],[760,332],[880,318],[960,282,1],[966,314,1],[1090,318],[1260,402],[1500,500],[1750,602],[1900,598],[2010,550],[2080,500,1],[2086,548,1],[2280,552],[2480,650],[2750,772],[3000,832],[3300,852],[4500,858],[4780,858],[5200,700],[5900,400]];
+ const TRD=[[-500,-150],[0,0],[760,332],[1750,602],[3000,832],[3400,852],[4780,858],[5200,700],[5900,400]];
+ const XS=[60,900,3000,4480],PS=[0,.2,.5,.78,1];
+ const DESC=['Jedziesz na swoim kącie. Mechanizm jest zablokowany.','Na hopkach nic się nie zmienia. Deska, wiązania i kąt zostają Twoje.','Płasko. Odblokowujesz, obracasz stopę na wprost i odpychasz się jak na deskorolce.','Na krześle deska wisi prosto pod stopą. Przed zjazdem wracasz do swojego kąta i blokujesz.'];
+ let c=null,W=0,H=0,U=1,rs=.5,g=null,gT=null,KS=[],p=0,pr=0,man=null,held=false,heldAt=0,camX=0,camY=0,init=false,px=0,airP=-1,abs=0,stg=-1,hudK='',anc=.6;const sp=Spray(),fl=Flakes(COARSE?55:100);
+ const st=q=>{const i=q<PS[1]?0:q<PS[2]?1:q<PS[3]?2:3,u=(q-PS[i])/(PS[i+1]-PS[i]);return i<3?{i,x:lerp(XS[i],XS[i+1],u)*U,q:0}:{i,x:XS[3]*U,q:u}};
+ const scr=()=>{const r=track.getBoundingClientRect(),span=r.height-H;return{r,span,p:span>40?clamp(-r.top/span,0,1):0}};
+ const setPlay=b=>{play.classList.toggle('on',b);play.setAttribute('aria-label',b?'Zatrzymaj przejazd':'Puść cały przejazd')};
+ const me={el:track,vis:false,
+  size(){const r=el.getBoundingClientRect();if(!r.width)return;W=r.width;H=r.height;U=clamp(W/1000,.55,1);rs=Math.max(.42,U*.62);c=fit(fgC,W,H);
+   g=prof(PTS.map(q=>[q[0]*U,q[1]*U,q[2]]));gT=prof(TRD.map(q=>[q[0]*U,q[1]*U]));KS=[kick(g,960*U,1215*U,96*U),kick(g,2080*U,2520*U,190*U)];
+   anc=clamp((H-$('.run-bot',el).offsetHeight-70)/H,.5,.72);if(sky)sky.size(W,H);init=false},
+  frame(now,dt){if(!c)return;const sc=scr();
+   if(held&&Math.abs(sc.p-heldAt)>.004){held=false;man=null;setPlay(false)}
+   if(man){man.t+=dt/man.d;const e=Math.min(1,man.t);p=lerp(man.a,man.b,e);if(e>=1){man=null;setPlay(false)}}else if(!held)p=sc.p;
+   pr+=(p-pr)*(RM?1:1-Math.pow(.001,dt/.3));
+   const s=st(pr),X=s.x/U,cab=v=>g(4500*U)-178*rs-(v-4500*U)*.43;
+   let x=s.x,k=kin(g,KS,x),y=k.y,ang=k.ang,mode=0,sq=1,P=POSE.ride,ph=0,glide=false;
+   if(s.i===3){const cx=lerp(4500,5560,s.q)*U,b=ss(0,.06,s.q);x=lerp(x,cx,b);y=lerp(y,cab(cx)+120*rs,b);ang=0;mode=s.q>.03?2:1;glide=true}
+   else if(s.i===2){if(X<3325)sq=lerp(1,.2,ss(3250,3325,X));else{mode=1;sq=lerp(.2,1,ss(3325,3400,X));ph=(((X-3400)/170)%1+1)%1;glide=X<3400||X>4380}}
+   if(mode===0){if(k.air>=0){const u=k.air;P=airPose(u,1);if(k.k===KS[0])ang-=.34*Math.sin(u*3.1416);else sq=Math.cos(ss(.06,.94,u)*6.283)}
+    else{abs*=Math.exp(-dt*5);let w=abs;for(const q of KS)if(x<q.xt)w=Math.max(w,ss(q.xt-210*U,q.xt-70*U,x)*(1-ss(q.xt-36*U,q.xt-4*U,x)));P=mix2(POSE.ride,POSE.low,clamp(w,0,1))}}
+   const vx=init&&dt>0?(x-px)/dt:0;
+   if(vx>20&&mode===0){if(airP<0&&k.air>=0)sp.emit(x,y,Math.min(vx,500)*.25,-80,12,90);if(airP>=0&&k.air<0){sp.emit(x,y,Math.min(vx,500)*.35,-120,44,260);abs=1}
+    if(k.air<0&&Math.random()<Math.min(.8,vx/400))sp.emit(x-58*rs,y-2,-40,-30,1,70)}
+   airP=mode===0?k.air:-1;px=x;
+   const lf=s.i===3?ss(0,.3,s.q):0,tx=x-W*.36,ty=lerp(g(x),y,s.i===3?1:0)-H*lerp(anc,.5,lf);
+   if(!init){camX=tx;camY=ty;init=true}else{const kc=RM?1:1-Math.pow(.001,dt/.45);camX+=(tx-camX)*kc;camY+=(ty-camY)*kc}
+   if(sky){sky.st.cam[2]=2+pr*6;sky.st.yaw=-.14+pr*.44+ptrS*.03;sky.st.mood=.04+pr*.3;sky.draw(now)}
+   c.clearRect(0,0,W,H);
+   const fo=camX*.22,yr=v=>H*.47-(26*Math.sin((v+fo)*.006)+14*Math.sin((v+fo)*.017+1))*U;
+   c.beginPath();c.moveTo(-10,H);for(let v=-10;v<=W+16;v+=16)c.lineTo(v,yr(v));c.lineTo(W+10,H);c.closePath();
+   const gr=c.createLinearGradient(0,H*.4,0,H*.75);gr.addColorStop(0,'#CFDDEF');gr.addColorStop(1,'#E9F0F7');c.fillStyle=gr;c.fill();
+   for(let i=Math.floor((fo-40)/30),n=Math.ceil((fo+W+40)/30);i<n;i++){if(hsh(i+31)<.3)continue;const v=i*30+hsh(i+17)*24-fo;pine(c,v,yr(v)+3,(22+hsh(i+23)*30)*U,.6+hsh(i+5)*.2)}
+   c.save();c.translate(-camX,-camY);
+   const x0=Math.floor((camX-20)/4)*4,x1=camX+W+20,yB=camY+H+4,gB=v=>gT(v)-(74+36*Math.sin(v/U*.0023)+16*Math.sin(v/U*.006+2))*U;
+   c.beginPath();c.moveTo(x0,yB);for(let v=x0;v<=x1+16;v+=16)c.lineTo(v,gB(v));c.lineTo(x1+16,yB);c.closePath();c.fillStyle='#DCE7F3';c.fill();
+   for(let i=Math.floor((x0/U-90)/84),n=Math.ceil((x1/U+90)/84);i<n;i++){if(hsh(i+51)<.22)continue;const Xv=i*84+hsh(i+41)*60;if(Xv>4360&&Xv<4680)continue;const v=Xv*U;pine(c,v,gB(v)+5,(90+hsh(i+45)*120)*U,.05+hsh(i+47)*.18)}
+   [4425,5080,5660].forEach(Xt=>{const v=Xt*U;if(v<x0-60||v>x1+60)return;const top=cab(v);c.strokeStyle='#2A2E35';c.lineCap='butt';c.lineWidth=7*U;c.beginPath();c.moveTo(v,g(v)+10);c.lineTo(v,top-8*U);c.stroke();c.lineWidth=5*U;c.beginPath();c.moveTo(v-18*U,top-8*U);c.lineTo(v+18*U,top-8*U);c.stroke()});
+   c.strokeStyle='#1B1E23';c.lineWidth=2;c.beginPath();c.moveTo(4400*U,cab(4400*U));c.lineTo(6200*U,cab(6200*U));c.stroke();
+   {const v=4425*U,w=96*U,h=30*U,rx=v-w*.62,ry=cab(v)-h*.72;c.fillStyle='#2A2E35';if(c.roundRect){c.beginPath();c.roundRect(rx,ry,w,h,h/2);c.fill()}else c.fillRect(rx,ry,w,h);c.fillStyle='#F2B21A';c.fillRect(rx+h*.5,ry+h*.42,w-h,3*U)}
+   ground(c,g,x0,x1,camY+H*.2,yB,'#F1F4F6');
+   KS.forEach((q,i)=>mark(c,g,q.xt,U,i?'#F2B21A':'#5C9BFF'));
+   {const v=14*U,g0=g(v);c.strokeStyle='#2A2E35';c.lineWidth=3;c.beginPath();c.moveTo(v,g0);c.lineTo(v,g0-150*U);c.stroke();c.fillStyle='#F2B21A';c.fillRect(v,g0-150*U,66*U,26*U);c.fillStyle='#0B0D10';c.font='800 '+Math.round(15*U)+'px Archivo,Arial,sans-serif';c.textAlign='center';c.fillText('START',v+33*U,g0-131*U)}
+   for(let n=0;n<3;n++){if(n===0&&mode===2)continue;const cx=(4500+((s.q*1060+n*353.4)%1060))*U;if(cx<x0-80||cx>x1+80)continue;c.save();c.translate(cx,cab(cx)+120*rs);c.scale(rs,rs);chair(c);bar(c);c.restore()}
+   if(mode<2)shadow(c,g,x,y,rs);
+   sp.draw(c,dt);
+   c.save();c.translate(x,y);c.rotate(ang);c.scale(rs*squash(sq),rs);
+   if(mode===0){board(c);front(c,P)}else if(mode===1)pusher(c,ph,glide);else{chair(c);sitter(c);bar(c)}
+   c.restore();c.restore();
+   fl.draw(c,W,H,dt,now,ptrS-clamp(vx/400,-1.5,1.5));
+   if(s.i!==stg){stg=s.i;steps.forEach((li,i)=>li.classList.toggle('on',i===stg));desc.textContent=DESC[stg]}
+   let th=15,tx2='Zablokowane na +15°',un=false;
+   if(s.i===2&&X>=3200){const a=ss(3250,3400,X);th=lerp(15,90,a);un=true;tx2=a<1?'Odblokowane, obracasz stopę':'Stopa na wprost, 90°'}
+   else if(s.i===3){const b=ss(.8,.95,s.q);th=lerp(90,15,b);un=s.q<.97;tx2=b<=0?'Deska wisi prosto, 90°':un?'Wracasz na +15°':'Zablokowane na +15°'}
+   const hk=tx2+Math.round(th);if(hk!==hudK){hudK=hk;hudT.textContent=tx2;hud.classList.toggle('un',un);foot.setAttribute('transform','rotate('+th.toFixed(1)+')')}}};
+ steps.forEach((li,i)=>$('button',li).addEventListener('click',()=>{const sc=scr();setPlay(false);
+  if(sc.span>40&&document.documentElement.scrollHeight>innerHeight+60){held=false;man=null;window.scrollTo({top:window.scrollY+sc.r.top+sc.span*(PS[i]+.012),behavior:RM?'auto':'smooth'})}
+  else{man={a:p,b:PS[i]+.012,t:0,d:1.2};held=true;heldAt=sc.p}}));
+ play.addEventListener('click',()=>{const sc=scr();if(man){man=null;held=true;heldAt=sc.p;setPlay(false);return}
+  const a=p>.97?0:p;if(a===0)pr=0;man={a,b:1,t:0,d:RM?.01:18*(1-a)+.5};held=true;heldAt=sc.p;setPlay(true)});
+ return me}
+
+/* ---------- 3. zmierzch nad kontaktem ---------- */
+function Dusk(){const el=$('.dusk');if(!el)return null;const skyC=$('.sky',el),fgC=$('.fg',el),sky=Sky(skyC,{mood:1,seed:3.7,cam:[0,.5,5],yaw:.2,pitch:.13,oy:-.04});let c=null,W=0,H=0;const fl=Flakes(COARSE?45:90);
+ return{el,vis:false,size(){const r=el.getBoundingClientRect();if(!r.width)return;W=r.width;H=Math.min(r.height,900);fgC.style.height=H+'px';c=fit(fgC,W,H);if(sky){const s=skyC.getBoundingClientRect();sky.size(s.width,s.height)}},
+  frame(now,dt){if(!c)return;if(sky){sky.st.yaw=.2+ptrS*.04;sky.draw(now)}c.clearRect(0,0,W,H);fl.draw(c,W,H,dt,now,ptrS)}}}
+
+/* ---------- pętla: rysuje tylko sceny w kadrze ---------- */
+const top=$('.top'),heroEl=$('.hero');
+const scenes=[Hero(),Run(),Dusk()].filter(Boolean);
+let raf=0,lt=0;
+function tick(now){raf=0;const dt=Math.min(.05,Math.max(.001,(now-lt)/1000));lt=now;ptrS+=(ptr-ptrS)*.08;let any=false;
+ for(const s of scenes)if(s.vis){try{s.frame(now,dt)}catch(e){s.vis=false;console.error(e)}any=true}
+ if(any&&!window.SCENE_STOP)go()}
+function go(){if(!raf)raf=requestAnimationFrame(tick)}
+window.sceneFrame=()=>{lt=performance.now()-16;tick(performance.now())};
+function sizeAll(){scenes.forEach(s=>s.size());go()}
+function head(){if(top&&heroEl)top.classList.toggle('over',window.scrollY<heroEl.offsetHeight-90)}
+if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(e=>{const s=scenes.find(q=>q.el===e.target);if(s){s.vis=e.isIntersecting;if(s.vis)go()}}),{rootMargin:'80px'});scenes.forEach(s=>io.observe(s.el))}else scenes.forEach(s=>{s.vis=true});
+if('ResizeObserver'in window){const ro=new ResizeObserver(sizeAll);scenes.forEach(s=>ro.observe(s.el))}else addEventListener('resize',sizeAll);
+addEventListener('scroll',()=>{head();go()},{passive:true});
+function flat(){document.documentElement.classList.toggle('flat',document.documentElement.scrollHeight<=innerHeight+60)}
+addEventListener('load',()=>{flat();sizeAll()});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(sizeAll);
+head();sizeAll();
+})();
+</script>
+</body>
+</html>
